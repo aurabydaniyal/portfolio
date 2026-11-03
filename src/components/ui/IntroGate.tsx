@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Rocket } from "lucide-react";
 import ScrollExpand from "@/components/ScrollExpand";
 import FlyingButton from "@/components/FlyingButton";
+import LatticeLoader from "@/components/LatticeLoader";
 import OrbitSkills, { type OrbitHandle } from "@/components/ui/OrbitSkills";
 import { MultiStepLoader } from "@/components/ui/multi-step-loader";
 import { EncryptedText } from "@/components/ui/encrypted-text";
@@ -258,6 +259,19 @@ export default function IntroGate() {
             <div className="intro-gate__backdrop" aria-hidden="true">
               <div className="intro-gate__grid" />
               <div className="intro-gate__vignette" />
+              <div className="intro-gate__scroll-loader mono">
+                <LatticeLoader
+                  label="Waiting to Scroll"
+                  pattern="orbit"
+                  grid={3}
+                  shape="round"
+                  cellSize={5}
+                  gap={2.5}
+                  fontSize={12.5}
+                  glow
+                  showTimer={false}
+                />
+              </div>
             </div>
           }
           stageOver={
