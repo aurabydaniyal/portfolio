@@ -44,16 +44,18 @@ export default function Home() {
         <GradualBlur
           position="bottom"
           target="page"
-          height="2.25rem"
-          strength={0.4}
-          layers={2}
+          height="1.75rem"
+          strength={0.32}
+          layers={1}
+          curve="ease-in"
+          exponential
           autoHide
           zIndex={30}
           className="edge-blur"
         />
-        <FloatingChatbot />
         <BackToTop />
       </div>
+      <FloatingChatbot />
     </>
   );
 }

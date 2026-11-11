@@ -74,6 +74,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
 
+  const pageRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const busyRef = useRef(false);
@@ -88,6 +89,45 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
     onResize();
     window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Sync with mobile visualViewport so opening the virtual keyboard resizes the chat layout
+  // like a native AI app (ChatGPT / Gemini) and never shifts or reveals the page behind it.
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+
+    let prevHeight = vv.height;
+    const syncViewport = () => {
+      const el = pageRef.current;
+      if (!el) return;
+      const height = Math.round(vv.height);
+      const offsetTop = Math.max(0, Math.round(vv.offsetTop));
+      const keyboardOpen = window.innerHeight - height > 120;
+
+      el.style.setProperty("--chat-vh", `${height}px`);
+      el.style.setProperty("--chat-top", `${offsetTop}px`);
+      if (keyboardOpen) {
+        el.dataset.keyboard = "open";
+      } else {
+        delete el.dataset.keyboard;
+      }
+
+      if (height < prevHeight - 40) {
+        window.requestAnimationFrame(() => {
+          endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+        });
+      }
+      prevHeight = height;
+    };
+
+    syncViewport();
+    vv.addEventListener("resize", syncViewport);
+    vv.addEventListener("scroll", syncViewport);
+    return () => {
+      vv.removeEventListener("resize", syncViewport);
+      vv.removeEventListener("scroll", syncViewport);
+    };
   }, []);
 
   useEffect(() => {
@@ -170,7 +210,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const showFaqs = messages.length === 0;
 
   return (
-    <div className="chat-page">
+    <div ref={pageRef} className="chat-page">
       <div className="chat-page__bg" aria-hidden="true">
         {!shardsFailed && (
           <AeroShards

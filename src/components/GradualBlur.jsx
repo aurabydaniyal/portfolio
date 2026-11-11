@@ -85,7 +85,10 @@ const GradualBlur = ({
       ]
         .filter(Boolean)
         .join(' ');
-      const mask = `linear-gradient(${direction}, transparent ${((i / count) * 100).toFixed(2)}%, #000 ${(((i + 1) / count) * 100).toFixed(2)}%)`;
+      const mask =
+        count === 1
+          ? `linear-gradient(${direction}, transparent 0%, transparent 38%, rgba(0, 0, 0, 0.32) 68%, rgba(0, 0, 0, 0.78) 88%, #000 100%)`
+          : `linear-gradient(${direction}, transparent ${((i / count) * 100).toFixed(2)}%, #000 ${(((i + 1) / count) * 100).toFixed(2)}%)`;
       steps.push({
         position: 'absolute',
         inset: 0,

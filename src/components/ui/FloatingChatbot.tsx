@@ -45,7 +45,12 @@ export default function FloatingChatbot() {
       setChatOpen(false);
       setLaunching(false);
       setFogVisible(false);
+      delete document.documentElement.dataset.chatOpen;
       document.documentElement.style.overflow = "";
+      const siteRoot = document.getElementById("site-root");
+      if (siteRoot) {
+        siteRoot.style.top = "";
+      }
       window.dispatchEvent(new CustomEvent("portfolio-chat-toggle", { detail: { open: false } }));
 
       if (!fromPopState && window.location.pathname === "/chat") {
@@ -53,6 +58,7 @@ export default function FloatingChatbot() {
       }
 
       const targetY = savedScrollRef.current;
+      window.scrollTo({ top: targetY, behavior: "instant" });
       window.requestAnimationFrame(() => {
         window.scrollTo({ top: targetY, behavior: "instant" });
       });
@@ -85,10 +91,15 @@ export default function FloatingChatbot() {
     }, 1250);
 
     const openTimer = window.setTimeout(() => {
+      const siteRoot = document.getElementById("site-root");
+      if (siteRoot) {
+        siteRoot.style.top = `-${savedScrollRef.current}px`;
+      }
+      document.documentElement.dataset.chatOpen = "true";
+      document.documentElement.style.overflow = "hidden";
       setChatOpen(true);
       setLaunching(false);
       setFogVisible(false);
-      document.documentElement.style.overflow = "hidden";
       window.dispatchEvent(new CustomEvent("portfolio-chat-toggle", { detail: { open: true } }));
       try {
         window.history.pushState({ portfolioChat: true }, "", "/chat");
