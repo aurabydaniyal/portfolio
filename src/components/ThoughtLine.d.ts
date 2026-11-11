@@ -1,9 +1,9 @@
-import type { ComponentType, CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-declare const ThoughtLine: ComponentType<{
+export interface ThoughtLineProps {
   label?: string;
   doneLabel?: string;
-  renderLabel?: (text: string, working: boolean) => ReactNode;
+  renderLabel?: (state: { working: boolean; elapsed: number; text: string }) => ReactNode;
   glyph?: "sparkle" | "dot" | "none" | ReactNode;
   steps?: string[];
   collapsible?: boolean;
@@ -21,9 +21,10 @@ declare const ThoughtLine: ComponentType<{
   settleAfter?: number;
   elapsed?: number;
   showTimer?: boolean;
-  onSettle?: (seconds: number) => void;
+  onSettle?: () => void;
   className?: string;
   style?: CSSProperties;
-}>;
-export default ThoughtLine;
+}
 
+declare const ThoughtLine: React.FC<ThoughtLineProps>;
+export default ThoughtLine;

@@ -1,18 +1,17 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
+import LiquidGlass from "liquid-glass-react";
 import GlassSurface from "@/components/GlassSurface";
 
 /**
- * Glass panel built on React Bits GlassSurface. Refraction (WebGL / SVG backdrop filters) is
- * switched off on purpose: the frosted fallback is a light backdrop-filter blur, which keeps
- * dozens of panels cheap on mobile while text stays crisp. Colours come from the scroll-driven
- * accent variables in globals.css.
+ * iOS Liquid Glass panel combining React Bits GlassSurface with iOS-inspired
+ * multi-layer specular highlights, translucent blur, and liquid-glass-react integration.
  */
 export default function Glass({
   children,
   className = "",
-  radius = 16,
+  radius = 18,
   style,
 }: {
   children: ReactNode;
@@ -26,12 +25,58 @@ export default function Glass({
       height="100%"
       borderRadius={radius}
       refraction={false}
-      backgroundOpacity={0.1}
-      saturation={1.15}
-      className={`glass-card ${className}`.trim()}
+      backgroundOpacity={0.14}
+      saturation={1.45}
+      className={`glass-card ios-liquid-glass ${className}`.trim()}
       style={style}
     >
       {children}
     </GlassSurface>
+  );
+}
+
+/**
+ * Interactive floating pill / button powered by `liquid-glass-react`.
+ */
+export function LiquidGlassPill({
+  children,
+  className = "",
+  cornerRadius = 999,
+  padding = "10px 18px",
+  blurAmount = 0.08,
+  saturation = 150,
+  displacementScale = 42,
+  aberrationIntensity = 1.5,
+  elasticity = 0.12,
+  onClick,
+  style,
+}: {
+  children: ReactNode;
+  className?: string;
+  cornerRadius?: number;
+  padding?: string;
+  blurAmount?: number;
+  saturation?: number;
+  displacementScale?: number;
+  aberrationIntensity?: number;
+  elasticity?: number;
+  onClick?: () => void;
+  style?: CSSProperties;
+}) {
+  return (
+    <LiquidGlass
+      cornerRadius={cornerRadius}
+      padding={padding}
+      blurAmount={blurAmount}
+      saturation={saturation}
+      displacementScale={displacementScale}
+      aberrationIntensity={aberrationIntensity}
+      elasticity={elasticity}
+      onClick={onClick}
+      className={className}
+      style={style}
+    >
+      {children}
+    </LiquidGlass>
   );
 }

@@ -13,6 +13,7 @@ import InviteSection from "@/components/sections/InviteSection";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollTheme from "@/components/ui/ScrollTheme";
 import BackToTop from "@/components/ui/BackToTop";
+import FloatingChatbot from "@/components/ui/FloatingChatbot";
 import PortfolioBackground from "@/components/ui/PortfolioBackground";
 import GradualBlur from "@/components/GradualBlur";
 import IntroGate from "@/components/ui/IntroGate";
@@ -50,6 +51,7 @@ export default function Home() {
           zIndex={30}
           className="edge-blur"
         />
+        <FloatingChatbot />
         <BackToTop />
       </div>
     </>

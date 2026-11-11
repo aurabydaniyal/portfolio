@@ -32,6 +32,19 @@ const LOADING_STATES = [
 
 type Phase = "intro" | "launching" | "loading" | "revealing" | "done";
 
+// On a manual browser reload on "/", clear portfolio_launched once at module load
+// so a hard refresh plays the intro, while client-side navigations skip it cleanly.
+if (typeof window !== "undefined") {
+  try {
+    const nav = performance.getEntriesByType?.("navigation")?.[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type === "reload" && window.location.pathname === "/") {
+      sessionStorage.removeItem("portfolio_launched");
+    }
+  } catch {
+    // ignore
+  }
+}
+
 export default function IntroGate() {
   const isDark = useIsDark();
   const [phase, setPhase] = useState<Phase>("intro");
@@ -86,6 +99,16 @@ export default function IntroGate() {
   }, []);
 
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem("portfolio_launched") === "1") {
+        if (rootRef.current) rootRef.current.style.display = "none";
+        setSiteLocked(false);
+        const raf = window.requestAnimationFrame(() => setPhase("done"));
+        return () => window.cancelAnimationFrame(raf);
+      }
+    } catch {
+      // ignore storage errors
+    }
     setSiteLocked(true);
     return () => {
       clearTimers();
@@ -97,6 +120,11 @@ export default function IntroGate() {
     (immediate = false) => {
       if (phaseRef.current === "revealing" || phaseRef.current === "done") return;
       clearTimers();
+      try {
+        sessionStorage.setItem("portfolio_launched", "1");
+      } catch {
+        // ignore storage errors
+      }
       setSiteLocked(false);
       window.scrollTo(0, 0);
 
@@ -312,7 +340,6 @@ export default function IntroGate() {
                 <FlyingButton
                   theme={isDark ? "dark" : "light"}
                   size={isMobile ? "medium" : "large"}
-                  radius={999}
                   altitude={1200}
                   hoverTime={6}
                   jets={3}
@@ -322,13 +349,13 @@ export default function IntroGate() {
                   doubleClick={false}
                   anchor="right"
                   inset={isMobile ? 18 : 28}
-                  smoke={1.9}
-                  turbulence={1.25}
+                  smoke={1.85}
+                  turbulence={1.2}
                   wobble={0.85}
-                  thrustColor={isDark ? "#ffffff" : "#18181b"}
-                  smokeColor={isDark ? "#f4f4f5" : "#52525b"}
-                  buttonColor={isDark ? "#0e0e11" : "#141417"}
-                  textColor="#fafafa"
+                  thrustColor="#8ec5ff"
+                  smokeColor={isDark ? "#eef1f6" : "#e9ebf0"}
+                  buttonColor={isDark ? "#27272a" : "#18181b"}
+                  textColor="#f5f5f5"
                   onLaunch={() => triggerRocketLaunch()}
                 >
                   <span className="intro-gate__rocket-label">

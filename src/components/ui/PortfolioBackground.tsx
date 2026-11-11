@@ -11,6 +11,7 @@ const Hyperspeed = dynamic(() => import("@/components/Hyperspeed"), {
 export default function PortfolioBackground() {
   const isDark = useIsDark();
   const [active, setActive] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -31,17 +32,23 @@ export default function PortfolioBackground() {
         setActive(true);
       }
     };
+    const onChatToggle = (e: Event) => {
+      const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+      setChatOpen(Boolean(detail?.open));
+    };
     window.addEventListener("portfolio-intro-change", onIntroChange);
+    window.addEventListener("portfolio-chat-toggle", onChatToggle);
 
     return () => {
       window.removeEventListener("resize", updateSize);
       window.removeEventListener("portfolio-intro-change", onIntroChange);
+      window.removeEventListener("portfolio-chat-toggle", onChatToggle);
     };
   }, []);
 
   return (
     <div className="portfolio-bg" aria-hidden="true">
-      {active && (
+      {active && !chatOpen && (
         <div className="portfolio-bg__canvas">
           <Hyperspeed
             theme={isDark ? "dark" : "light"}
@@ -54,31 +61,31 @@ export default function PortfolioBackground() {
             lanes={3}
             roadWidth={10}
             medianWidth={2}
-            density={isMobile ? 14 : 26}
-            trailLength={1.05}
-            lightSize={0.9}
-            poles={isMobile ? 8 : 14}
-            poleHeight={1}
-            dust={isMobile ? 24 : 55}
-            glow={isDark ? 0.45 : 0.2}
-            reflections={isDark ? 0.35 : 0.15}
+            density={isMobile ? 16 : 30}
+            trailLength={1.2}
+            lightSize={1.08}
+            poles={isMobile ? 9 : 16}
+            poleHeight={1.05}
+            dust={isMobile ? 30 : 68}
+            glow={isDark ? 0.72 : 0.34}
+            reflections={isDark ? 0.62 : 0.28}
             steer={0.18}
-            roadOpacity={0.12}
+            roadOpacity={isDark ? 0.22 : 0.16}
             maxPixelRatio={isMobile ? 1.15 : 1.5}
             boosting={false}
             tailColors={
               isDark
-                ? ["#ffffff", "#d4d4d8", "#71717a"]
-                : ["#09090b", "#3f3f46", "#71717a"]
+                ? ["#ffffff", "#e4e4e7", "#a1a1aa"]
+                : ["#09090b", "#27272a", "#52525b"]
             }
             headColors={
               isDark
-                ? ["#ffffff", "#e4e4e7", "#a1a1aa"]
-                : ["#18181b", "#52525b", "#a1a1aa"]
+                ? ["#ffffff", "#f4f4f5", "#d4d4d8"]
+                : ["#09090b", "#3f3f46", "#71717a"]
             }
-            poleColors={isDark ? ["#e4e4e7"] : ["#27272a"]}
-            roadColor={isDark ? "#070708" : "#ececea"}
-            lineColor={isDark ? "#222226" : "#d4d4d8"}
+            poleColors={isDark ? ["#f4f4f5"] : ["#18181b"]}
+            roadColor={isDark ? "#09090b" : "#ececea"}
+            lineColor={isDark ? "#2e2e34" : "#d4d4d8"}
             background={isDark ? "#050505" : "#f4f4f2"}
           />
         </div>
