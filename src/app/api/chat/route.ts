@@ -125,12 +125,19 @@ export async function POST(req: NextRequest) {
     });
 
     // Generate context-grounded response via Groq
-    const reply = await generateGroqChatCompletion(messages, chunks.slice(0, topK));
+    const topChunks = chunks.slice(0, topK);
+    const reply = await generateGroqChatCompletion(messages, topChunks);
 
     return NextResponse.json(
       {
         reply,
         assistant: "Daniyal's Bot",
+        // Public knowledge-base section labels only (the source files are already public); used for the UI trace
+        sources: topChunks.map((c) => ({
+          section: c.section,
+          category: c.category,
+          score: Number(c.score.toFixed(2)),
+        })),
       },
       { headers: { "Cache-Control": "no-store" } },
     );

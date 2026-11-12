@@ -254,17 +254,17 @@ export default function IntroGate() {
                 lanes={3}
                 roadWidth={10}
                 medianWidth={2}
-                density={isMobile ? 16 : 34}
+                density={isMobile ? 14 : 26}
                 trailLength={1.1}
                 lightSize={0.95}
-                poles={isMobile ? 10 : 18}
+                poles={isMobile ? 8 : 14}
                 poleHeight={1}
-                dust={isMobile ? 35 : 85}
-                glow={isDark ? 0.55 : 0.25}
-                reflections={isDark ? 0.45 : 0.2}
+                dust={isMobile ? 28 : 60}
+                glow={isDark ? 0.52 : 0.25}
+                reflections={isDark ? 0.42 : 0.2}
                 steer={0.3}
                 roadOpacity={0.14}
-                maxPixelRatio={isMobile ? 1.25 : 2}
+                maxPixelRatio={isMobile ? 1.05 : 1.35}
                 boosting={phase === "launching" || expanded}
                 tailColors={
                   isDark

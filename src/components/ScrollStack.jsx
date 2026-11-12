@@ -97,6 +97,8 @@ const ScrollStack = ({
     let last = 0;
     let points = [];
     let reach = 0;
+    let slotHeights = [];
+    let layoutDirty = true;
 
     const readScroll = () => (windowed ? window.scrollY : root.scrollTop);
     const maxScroll = () =>
@@ -123,7 +125,11 @@ const ScrollStack = ({
       const viewTop = windowed ? 0 : root.getBoundingClientRect().top + root.clientTop;
       const stackTop = resolveOffset(settings.stackPosition, viewHeight);
       const offset = settings.itemStackDistance;
-      const heights = slots.map(slot => slot.offsetHeight);
+      if (layoutDirty || slotHeights.length !== slots.length) {
+        slotHeights = slots.map(slot => slot.offsetHeight);
+        layoutDirty = false;
+      }
+      const heights = slotHeights;
       const tops = slots.map(slot => slot.getBoundingClientRect().top);
 
       // Never pin a slot before its bottom edge has been completely scrolled into view
@@ -212,6 +218,10 @@ const ScrollStack = ({
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const scheduleLayout = () => {
+      layoutDirty = true;
+      schedule();
+    };
 
     const step = now => {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -291,7 +301,7 @@ const ScrollStack = ({
       settleSoon();
     };
 
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(scheduleLayout);
     observer.observe(root);
     observer.observe(inner);
     target.addEventListener('scroll', onScroll, { passive: true });
@@ -299,8 +309,8 @@ const ScrollStack = ({
     target.addEventListener('pointerdown', onPress, { passive: true });
     window.addEventListener('pointerup', onRelease, { passive: true });
     window.addEventListener('pointercancel', onRelease, { passive: true });
-    window.addEventListener('resize', schedule);
-    scheduleRef.current = schedule;
+    window.addEventListener('resize', scheduleLayout);
+    scheduleRef.current = scheduleLayout;
     update();
 
     return () => {
@@ -313,7 +323,7 @@ const ScrollStack = ({
       target.removeEventListener('pointerdown', onPress);
       window.removeEventListener('pointerup', onRelease);
       window.removeEventListener('pointercancel', onRelease);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', scheduleLayout);
       scheduleRef.current = null;
     };
   }, [useWindowScroll]);

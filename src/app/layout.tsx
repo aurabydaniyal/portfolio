@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/bot-logo.png", type: "image/png" }],
-    shortcut: ["/bot-logo.png"],
-    apple: [{ url: "/bot-logo.png", type: "image/png" }],
+    icon: [{ url: "/agent-sphere-v3.png", type: "image/png" }],
+    shortcut: ["/agent-sphere-v3.png"],
+    apple: [{ url: "/agent-sphere-v3.png", type: "image/png" }],
   },
   openGraph: {
     title: "Muhammad Daniyal | AI Engineer — Computer Vision, LLMs & RAG",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/bot-logo.png",
+        url: "/agent-sphere-v3.png",
         width: 512,
         height: 512,
         alt: "Muhammad Daniyal — AI Engineer Portfolio",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Muhammad Daniyal | AI Engineer — Computer Vision, LLMs & RAG",
     description,
-    images: ["/bot-logo.png"],
+    images: ["/agent-sphere-v3.png"],
   },
 };
 
@@ -154,7 +154,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+      </body>
     </html>
   );
 }

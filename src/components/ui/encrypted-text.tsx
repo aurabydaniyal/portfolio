@@ -67,6 +67,7 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
     );
     const startTime = performance.now();
     let lastFlipTime = startTime;
+    let prevCount = 0;
     let isCancelled = false;
     let rafId: number | null = null;
 
@@ -85,7 +86,8 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
       }
 
       const timeSinceLastFlip = now - lastFlipTime;
-      if (timeSinceLastFlip >= Math.max(0, flipDelayMs)) {
+      const shouldFlip = timeSinceLastFlip >= Math.max(24, flipDelayMs);
+      if (shouldFlip) {
         for (let index = currentRevealCount; index < totalLength; index += 1) {
           workingChars[index] =
             text[index] === " " ? " " : generateRandomCharacter(charset);
@@ -93,7 +95,10 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
         lastFlipTime = now;
       }
 
-      setState({ count: currentRevealCount, chars: workingChars.slice() });
+      if (shouldFlip || currentRevealCount !== prevCount) {
+        prevCount = currentRevealCount;
+        setState({ count: currentRevealCount, chars: workingChars.slice() });
+      }
       rafId = requestAnimationFrame(update);
     };
 

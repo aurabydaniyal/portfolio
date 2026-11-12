@@ -866,7 +866,7 @@ const Hyperspeed = ({
 
     const frame = now => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || !state.visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
       last = now;
@@ -971,7 +971,7 @@ const Hyperspeed = ({
     };
 
     const wake = () => {
-      if (raf || !alive || !state.visible) return;
+      if (raf || !alive || !state.visible || document.hidden) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1009,6 +1009,10 @@ const Hyperspeed = ({
       if (state.visible) wake();
     });
     visibility.observe(container);
+    const onVisibility = () => {
+      if (!document.hidden && state.visible) wake();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     container.addEventListener('pointerdown', onDown);
     container.addEventListener('pointermove', onMove);
     container.addEventListener('pointerleave', onLeave);
@@ -1023,6 +1027,7 @@ const Hyperspeed = ({
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();
       visibility.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointermove', onMove);
       container.removeEventListener('pointerleave', onLeave);

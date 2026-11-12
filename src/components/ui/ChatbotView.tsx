@@ -3,22 +3,69 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeft, ArrowUp, AlertCircle } from "lucide-react";
+import { ArrowLeft, ArrowUp, AlertCircle, Briefcase, Brain, Code, Cpu, Mail, UserRound } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
+import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { INITIAL_FAQS } from "@/lib/chatbot-prompt";
 import { useIsDark } from "@/lib/use-theme";
 
+const AGENT_LOGO_SRC = "/agent-sphere-v3.png";
+
 const AeroShards = dynamic(() => import("@/components/AeroShards"), { ssr: false });
+
+interface ThoughtTrace {
+  steps: string[];
+  /** seconds spent thinking */
+  elapsed: number;
+}
 
 interface ChatItem {
   id: string;
   role: "user" | "assistant";
   content: string;
   isError?: boolean;
+  thought?: ThoughtTrace;
+}
+
+interface SourceInfo {
+  section: string;
+  category: string;
+  score: number;
 }
 
 const GREETING = "Hi! I'm Daniyal's Bot. Ask me anything about his work, skills or projects.";
+
+const FAQ_ICONS = [UserRound, Briefcase, Code, Cpu, Brain, Mail];
+
+const STOP = new Set(
+  "a an and are as at be by can could did do does for from has have he her him his how i if in is it its me my of on or our she so tell that the their them they this to us was we what when where which who why will with would you your about please daniyal daniyals".split(" "),
+);
+
+/** Pulls the meaningful words from a question to display as the search keywords. */
+function extractKeywords(question: string): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const raw of question.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, " ").split(/\s+/)) {
+    const w = raw.replace(/^[.-]+|[.-]+$/g, "");
+    if (w.length < 2 || STOP.has(w) || seen.has(w)) continue;
+    seen.add(w);
+    out.push(w);
+    if (out.length === 5) break;
+  }
+  return out.length ? out : ["portfolio", "overview"];
+}
+
+function BotAvatar() {
+  return (
+    <span className="chat-avatar" aria-hidden="true">
+      <GlassSurface width={36} height={36} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={AGENT_LOGO_SRC} alt="" width={30} height={30} decoding="async" />
+      </GlassSurface>
+    </span>
+  );
+}
 
 /** Minimal, safe markdown-lite renderer: paragraphs, bullet/numbered lists, **bold**, `code`. */
 function renderFormattedContent(text: string) {
@@ -73,6 +120,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
+  const [liveSteps, setLiveSteps] = useState<string[]>([]);
 
   const pageRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -168,6 +216,18 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
       setMessages(history);
       setIsLoading(true);
 
+      // Live "agent" trace: starts instantly, then streams its steps while the request is in flight
+      const startedAt = performance.now();
+      const keywords = extractKeywords(text);
+      const steps: string[] = ["Reading your question"];
+      setLiveSteps([...steps]);
+      const push = (s: string) => {
+        steps.push(s);
+        setLiveSteps([...steps]);
+      };
+      const t1 = window.setTimeout(() => push(`Extracting keywords · ${keywords.join(", ")}`), 420);
+      const t2 = window.setTimeout(() => push("Searching the knowledge base"), 950);
+
       const fail = (message: string) =>
         setMessages([...history, { id: `e-${Date.now()}`, role: "assistant", content: message, isError: true }]);
 
@@ -177,17 +237,38 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) }),
         });
-        const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
+        const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string; sources?: SourceInfo[] };
         if (!res.ok || !data.reply) {
           fail(data.error || "Something went wrong while contacting the AI service. Please try again.");
         } else {
-          setMessages([...history, { id: `a-${Date.now()}`, role: "assistant", content: data.reply }]);
+          window.clearTimeout(t1);
+          window.clearTimeout(t2);
+          const finalSteps = [...steps];
+          if (finalSteps.length < 2) finalSteps.push(`Extracting keywords · ${keywords.join(", ")}`);
+          if (finalSteps.length < 3) finalSteps.push("Searching the knowledge base");
+          const src = data.sources ?? [];
+          finalSteps.push(
+            src.length
+              ? `Found ${src.length} relevant section${src.length > 1 ? "s" : ""} · ${src
+                  .map((s) => s.section.replace(/\s*\(Part \d+\/\d+\)/, ""))
+                  .join(" | ")}`
+              : "No close match in the knowledge base",
+          );
+          finalSteps.push("Writing the answer");
+          const elapsed = Math.max(0.1, (performance.now() - startedAt) / 1000);
+          setMessages([
+            ...history,
+            { id: `a-${Date.now()}`, role: "assistant", content: data.reply, thought: { steps: finalSteps, elapsed } },
+          ]);
         }
       } catch {
         fail("Network error. Please check your connection and try again.");
       } finally {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
         busyRef.current = false;
         setIsLoading(false);
+        setLiveSteps([]);
       }
     },
     [messages],
@@ -218,14 +299,14 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             accentColor={isDark ? "#ffffff" : "#09090b"}
             backgroundColor={isDark ? "#050505" : "#f4f4f2"}
             lightMode={!isDark}
-            count={isMobile ? 450 : 1000}
+            count={isMobile ? 360 : 720}
             speed={0.8}
             glow={isDark ? 0.4 : 0.2}
             grain={0.04}
             vignette={0.32}
             mouseInteraction={!isMobile}
             holdToGather={false}
-            dpr={isMobile ? 1.25 : 2}
+            dpr={isMobile ? 1.05 : 1.4}
             className="chat-page__shards"
             onError={() => setShardsFailed(true)}
           />
@@ -244,7 +325,12 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <div className="chat-header__identity">
-            <span className="brand-dot" aria-hidden="true" />
+            <span className="chat-header__avatar" aria-hidden="true">
+              <GlassSurface width={40} height={40} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={AGENT_LOGO_SRC} alt="" width={34} height={34} decoding="async" />
+              </GlassSurface>
+            </span>
             <h1 className="chat-header__title">Daniyal&apos;s Bot</h1>
           </div>
           <AnimatedThemeToggler className="theme-toggle" aria-label="Toggle light / dark theme" duration={550} />
@@ -254,25 +340,44 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
       <main className="chat-main">
         <div className="chat-feed" role="log" aria-live="polite">
           <div className="chat-row chat-row--bot">
-            <div className="chat-bubble chat-bubble--bot">
-              <p className="chat-msg__p">{GREETING}</p>
+            <BotAvatar />
+            <div className="chat-bot-col">
+              <div className="chat-bubble chat-bubble--bot">
+                <p className="chat-msg__p">{GREETING}</p>
+              </div>
             </div>
           </div>
 
           {showFaqs && (
             <div className="chat-faqs" aria-label="Suggested questions">
-              {INITIAL_FAQS.map((faq, i) => (
-                <button
-                  key={faq.label}
-                  type="button"
-                  className="chat-faq"
-                  style={{ animationDelay: `${100 + i * 50}ms` }}
-                  onClick={() => send(faq.prompt)}
-                  disabled={isLoading}
-                >
-                  {faq.label}
-                </button>
-              ))}
+              {INITIAL_FAQS.map((faq, i) => {
+                const Icon = FAQ_ICONS[i % FAQ_ICONS.length];
+                return (
+                  <button
+                    key={faq.label}
+                    type="button"
+                    className="chat-faq"
+                    style={{ animationDelay: `${120 + i * 70}ms` }}
+                    onClick={() => send(faq.prompt)}
+                    disabled={isLoading}
+                  >
+                    <GlassSurface
+                      width="100%"
+                      height="auto"
+                      borderRadius={18}
+                      refraction={false}
+                      backgroundOpacity={0.2}
+                      saturation={1.6}
+                      className="chat-faq__glass"
+                    >
+                      <span className="chat-faq__icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <span className="chat-faq__label">{faq.label}</span>
+                    </GlassSurface>
+                  </button>
+                );
+              })}
             </div>
           )}
 
@@ -285,19 +390,36 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
               </div>
             ) : (
               <div key={m.id} className="chat-row chat-row--bot">
-                <div className={`chat-bubble chat-bubble--bot${m.isError ? " chat-bubble--error" : ""}`}>
-                  {m.isError ? (
-                    <div className="chat-error">
-                      <p className="chat-error__text">
-                        <AlertCircle size={16} aria-hidden="true" />
-                        <span>{m.content}</span>
-                      </p>
-                      <button type="button" className="chat-retry" onClick={() => retry(m.id)} disabled={isLoading}>
-                        Try again
-                      </button>
-                    </div>
-                  ) : (
-                    renderFormattedContent(m.content)
+                <BotAvatar />
+                <div className="chat-bot-col">
+                  <div className={`chat-bubble chat-bubble--bot${m.isError ? " chat-bubble--error" : ""}`}>
+                    {m.isError ? (
+                      <div className="chat-error">
+                        <p className="chat-error__text">
+                          <AlertCircle size={16} aria-hidden="true" />
+                          <span>{m.content}</span>
+                        </p>
+                        <button type="button" className="chat-retry" onClick={() => retry(m.id)} disabled={isLoading}>
+                          Try again
+                        </button>
+                      </div>
+                    ) : (
+                      renderFormattedContent(m.content)
+                    )}
+                  </div>
+                  {m.thought && (
+                    <ThoughtLine
+                      className="chat-thought"
+                      working={false}
+                      steps={m.thought.steps}
+                      elapsed={m.thought.elapsed}
+                      doneLabel="Thought for"
+                      showTimer
+                      glyph="sparkle"
+                      color="var(--text-2)"
+                      glyphColor="var(--text)"
+                      fontSize={13}
+                    />
                   )}
                 </div>
               </div>
@@ -306,8 +428,19 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
 
           {isLoading && (
             <div className="chat-row chat-row--bot">
-              <div className="chat-bubble chat-bubble--bot chat-bubble--thinking">
-                <ThoughtLine label="Thinking…" working shimmer showTimer={false} fontSize={14} />
+              <BotAvatar />
+              <div className="chat-bot-col">
+                <div className="chat-bubble chat-bubble--bot chat-bubble--thinking">
+                  <ThoughtLine
+                    className="chat-thought chat-thought--live"
+                    label={liveSteps.length >= 3 ? "Searching knowledge…" : liveSteps.length === 2 ? "Extracting keywords…" : "Thinking…"}
+                    working
+                    shimmer
+                    showTimer
+                    steps={liveSteps}
+                    fontSize={14}
+                  />
+                </div>
               </div>
             </div>
           )}

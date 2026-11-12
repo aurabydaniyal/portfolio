@@ -34,7 +34,16 @@ async function writeClipboard(text: string): Promise<boolean> {
  * Hold-to-copy: a deliberately "special" secondary action. Contact itself stays a plain
  * mailto link, so nothing essential depends on a long press.
  */
-export default function HoldCopyEmail({ email }: { email: string }) {
+export default function HoldCopyEmail({
+  email,
+  size = "md",
+  tone = "theme",
+}: {
+  email: string;
+  size?: "sm" | "md" | "lg";
+  /** "paper" renders dark-on-light so it stays readable on a light surface (e.g. folder pages). */
+  tone?: "theme" | "paper";
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const busy = useRef(false);
   const timer = useRef(0);
@@ -62,15 +71,15 @@ export default function HoldCopyEmail({ email }: { email: string }) {
   return (
     <div className="hold-copy">
       <HoldButton
-        size="md"
+        size={size}
         radius={999}
         holdTime={1200}
         resetAfter={1800}
         fillDirection="right"
-        backgroundColor="var(--fill-2)"
-        fillColor="var(--accent)"
-        textColor="var(--text)"
-        fillTextColor="var(--on-accent)"
+        backgroundColor={tone === "paper" ? "rgba(10,10,10,0.08)" : "var(--fill-2)"}
+        fillColor={tone === "paper" ? "#0a0a0a" : "var(--accent)"}
+        textColor={tone === "paper" ? "#111113" : "var(--text)"}
+        fillTextColor={tone === "paper" ? "#ffffff" : "var(--on-accent)"}
         doneLabel={doneLabel}
         onHold={copy}
         className="hold-copy__btn"

@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import FlyingButton from "@/components/FlyingButton";
+import GlassSurface from "@/components/GlassSurface";
 import ChatbotView from "@/components/ui/ChatbotView";
 import { useIsDark } from "@/lib/use-theme";
+
+const AGENT_LOGO_SRC = "/agent-sphere-v3.png";
 
 export default function FloatingChatbot() {
   const isDark = useIsDark();
@@ -137,20 +139,31 @@ export default function FloatingChatbot() {
       >
         <button
           type="button"
-          className="floating-chatbot__btn ios-liquid-glass"
+          className="floating-chatbot__btn"
           onClick={handleLaunchClick}
           aria-label="Open Daniyal's Bot"
           title="Open Daniyal's Bot"
         >
           <span className="floating-chatbot__glow" aria-hidden="true" />
-          <span className="floating-chatbot__sheen" aria-hidden="true" />
-          <Image
-            src="/bot-logo.png"
-            alt=""
-            width={42}
-            height={42}
-            className="floating-chatbot__logo"
-          />
+          <GlassSurface
+            width={60}
+            height={60}
+            borderRadius={999}
+            refraction={false}
+            backgroundOpacity={0.3}
+            saturation={1.8}
+            className="floating-chatbot__glass"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={AGENT_LOGO_SRC}
+              alt=""
+              width={50}
+              height={50}
+              className="floating-chatbot__logo"
+              decoding="async"
+            />
+          </GlassSurface>
           <span className="floating-chatbot__pulse" aria-hidden="true" />
         </button>
       </div>
@@ -189,12 +202,14 @@ export default function FloatingChatbot() {
               style={{ "--fly-h": "60px", "--fly-px": "0px" } as React.CSSProperties}
             >
               <span className="chatbot-launch-portal__craft-inner">
-                <Image
-                  src="/bot-logo.png"
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={AGENT_LOGO_SRC}
                   alt=""
-                  width={42}
-                  height={42}
+                  width={50}
+                  height={50}
                   className="chatbot-launch-portal__craft-logo"
+                  decoding="async"
                 />
               </span>
             </FlyingButton>

@@ -61,17 +61,17 @@ export default function PortfolioBackground() {
             lanes={3}
             roadWidth={10}
             medianWidth={2}
-            density={isMobile ? 16 : 30}
+            density={isMobile ? 12 : 24}
             trailLength={1.2}
             lightSize={1.08}
-            poles={isMobile ? 9 : 16}
+            poles={isMobile ? 8 : 14}
             poleHeight={1.05}
-            dust={isMobile ? 30 : 68}
-            glow={isDark ? 0.72 : 0.34}
-            reflections={isDark ? 0.62 : 0.28}
+            dust={isMobile ? 22 : 48}
+            glow={isDark ? 0.65 : 0.3}
+            reflections={isDark ? 0.55 : 0.25}
             steer={0.18}
             roadOpacity={isDark ? 0.22 : 0.16}
-            maxPixelRatio={isMobile ? 1.15 : 1.5}
+            maxPixelRatio={isMobile ? 1.0 : 1.25}
             boosting={false}
             tailColors={
               isDark

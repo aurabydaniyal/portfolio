@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, type ReactNode } from "react";
+import GlassSurface from "@/components/GlassSurface";
 import { Brain, Database, Network, ScanEye } from "lucide-react";
 import {
   siFastapi,
@@ -165,7 +166,22 @@ const OrbitSkills = forwardRef<OrbitHandle, { paused?: boolean; revealed?: boole
 
       let raf = 0;
       let last = performance.now();
+      let visible = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible && !raf && running.current) {
+            last = performance.now();
+            raf = requestAnimationFrame(loop);
+          }
+        },
+        { threshold: 0 },
+      );
+      io.observe(root);
+
       const loop = (now: number) => {
+        raf = 0;
+        if (!running.current || !visible) return;
         const dt = Math.min((now - last) / 1000, 0.1);
         last = now;
         if (!pausedRef.current && !document.hidden) {
@@ -184,6 +200,7 @@ const OrbitSkills = forwardRef<OrbitHandle, { paused?: boolean; revealed?: boole
       return () => {
         running.current = false;
         cancelAnimationFrame(raf);
+        io.disconnect();
         ro.disconnect();
       };
     }, []);
@@ -212,8 +229,18 @@ const OrbitSkills = forwardRef<OrbitHandle, { paused?: boolean; revealed?: boole
               }}
               className="orbit__card"
             >
-              <span className="orbit__icon">{s.icon}</span>
-              <span className="orbit__label">{s.name}</span>
+              <GlassSurface
+                width="max-content"
+                height="auto"
+                borderRadius={999}
+                refraction={false}
+                backgroundOpacity={0.22}
+                saturation={1.7}
+                className="orbit-glass"
+              >
+                <span className="orbit__icon">{s.icon}</span>
+                <span className="orbit__label">{s.name}</span>
+              </GlassSurface>
             </div>
           ))}
         </div>

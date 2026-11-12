@@ -1,9 +1,9 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-declare const SlideCommit: ComponentType<{
-  label?: string;
-  doneLabel?: string;
-  errorLabel?: string;
+export interface SlideCommitProps {
+  label?: ReactNode;
+  doneLabel?: ReactNode;
+  errorLabel?: ReactNode;
   onConfirm?: () => void | Promise<unknown>;
   onDone?: () => void;
   onError?: (reason?: unknown) => void;
@@ -21,5 +21,7 @@ declare const SlideCommit: ComponentType<{
   disabled?: boolean;
   icon?: ReactNode;
   className?: string;
-}>;
+}
+
+declare function SlideCommit(props: SlideCommitProps): ReactNode;
 export default SlideCommit;
