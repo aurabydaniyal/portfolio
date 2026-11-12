@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateGroqChatCompletion, type ChatMessage } from "@/lib/groq";
+import { getQdrantConfig, retrieveRelevantKnowledge } from "@/lib/qdrant";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Simple per-IP sliding-window rate limiter (20 requests per 60s) to protect Groq API quota
+// Per-IP sliding-window rate limiter (20 requests per 60s) to protect Groq & Qdrant quotas
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 20;
+const MAX_BODY_BYTES = 32_768;
+const MAX_MESSAGE_CHARS = 1_500;
 const ipHits = new Map<string, number[]>();
 
 function isRateLimited(ip: string): boolean {
@@ -26,6 +29,13 @@ function isRateLimited(ip: string): boolean {
   return false;
 }
 
+function sanitizeInputText(input: string): string {
+  return input
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .trim()
+    .slice(0, MAX_MESSAGE_CHARS);
+}
+
 export async function POST(req: NextRequest) {
   try {
     const forwarded = req.headers.get("x-forwarded-for");
@@ -34,21 +44,43 @@ export async function POST(req: NextRequest) {
     if (isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Too many messages sent in a short time. Please wait a moment and try again." },
-        { status: 429, headers: { "Cache-Control": "no-store" } }
+        { status: 429, headers: { "Cache-Control": "no-store" } },
       );
     }
 
-    const body = await req.json().catch(() => null);
+    const contentLength = Number.parseInt(req.headers.get("content-length") || "0", 10);
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Request payload is too large." },
+        { status: 413, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    const rawText = await req.text().catch(() => "");
+    if (!rawText || rawText.length > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Invalid or oversized request payload." },
+        { status: 400, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    let body: Record<string, unknown> | null = null;
+    try {
+      body = JSON.parse(rawText) as Record<string, unknown>;
+    } catch {
+      body = null;
+    }
+
     if (!body || typeof body !== "object") {
       return NextResponse.json(
-        { error: "Invalid request payload." },
-        { status: 400, headers: { "Cache-Control": "no-store" } }
+        { error: "Invalid JSON payload." },
+        { status: 400, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     const rawMessages = Array.isArray(body.messages) ? body.messages : [];
     const singleMessage =
-      typeof body.message === "string" ? body.message.trim() : "";
+      typeof body.message === "string" ? sanitizeInputText(body.message) : "";
 
     const messages: ChatMessage[] =
       rawMessages.length > 0
@@ -59,49 +91,57 @@ export async function POST(req: NextRequest) {
                 typeof m === "object" &&
                 "role" in (m as Record<string, unknown>) &&
                 "content" in (m as Record<string, unknown>) &&
-                typeof (m as Record<string, unknown>).content === "string"
+                typeof (m as Record<string, unknown>).content === "string",
             )
             .map((m: ChatMessage) => ({
-              role: m.role === "assistant" ? "assistant" : "user",
-              content: m.content.trim().slice(0, 2000),
+              role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
+              content: sanitizeInputText(m.content),
             }))
             .filter((m: ChatMessage) => m.content.length > 0)
         : singleMessage
-          ? [{ role: "user", content: singleMessage.slice(0, 2000) }]
+          ? [{ role: "user", content: singleMessage }]
           : [];
 
     if (messages.length === 0) {
       return NextResponse.json(
         { error: "Please enter a non-empty message." },
-        { status: 400, headers: { "Cache-Control": "no-store" } }
+        { status: 400, headers: { "Cache-Control": "no-store" } },
       );
     }
 
     const lastMessage = messages[messages.length - 1];
-    if (lastMessage.role !== "user" || !lastMessage.content.trim()) {
+    if (lastMessage.role !== "user" || !lastMessage.content) {
       return NextResponse.json(
         { error: "The latest message must be a valid user question." },
-        { status: 400, headers: { "Cache-Control": "no-store" } }
+        { status: 400, headers: { "Cache-Control": "no-store" } },
       );
     }
 
-    const reply = await generateGroqChatCompletion(messages);
+    // Retrieve top-K (default: 3) relevant knowledge chunks from Qdrant
+    const { topK, scoreThreshold } = getQdrantConfig();
+    const { chunks } = await retrieveRelevantKnowledge(lastMessage.content, {
+      topK,
+      scoreThreshold,
+    });
+
+    // Generate context-grounded response via Groq
+    const reply = await generateGroqChatCompletion(messages, chunks.slice(0, topK));
 
     return NextResponse.json(
       {
         reply,
         assistant: "Daniyal's Bot",
       },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "no-store" } },
     );
   } catch (err: unknown) {
-    const message =
+    const safeMessage =
       err instanceof Error && err.message
         ? err.message
         : "Unable to generate a response right now. Please try again shortly.";
     return NextResponse.json(
-      { error: message },
-      { status: 500, headers: { "Cache-Control": "no-store" } }
+      { error: safeMessage },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
     );
   }
 }

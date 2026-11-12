@@ -2,6 +2,39 @@ import type { Project } from "@/types/portfolio";
 
 export const projects: Project[] = [
   {
+    title: "SightSpoke — AI-Powered Psychological Survey Platform",
+    slug: "sightspoke",
+    category: "AI Applications · Generative AI · Full-Stack Engineering",
+    status: "Built",
+    statusNote: "Built · Open source on GitHub.",
+    shortDescription:
+      "An enterprise-grade AI-powered psychological survey platform that analyzes human behavior through visual decision-making — capturing user choices, decision-making time, behavioral consistency and psychological patterns to generate AI-powered insights.",
+    features: [
+      "AI-powered psychological survey and quiz generation across 3–6 survey pages with two visual scenarios per page",
+      "AI image generation using Hugging Face FLUX.1-schnell with psychological context and analysis for generated images (plus Pexels API fallback)",
+      "AI-powered participant response analysis capturing choices, decision latency and behavioral consistency using Groq (Llama 3.3 70B)",
+      "Professional reports with executive summaries, findings, behavioral patterns, recommendations, individual participant reports and combined conversation analysis",
+      "Admin dashboard for quiz, image, token and participant management with anonymous participant links and JWT + SHA256 authentication",
+      "JSON, CSV and PDF report exports inside a responsive glassmorphism UI with dark mode, animations and 3D interactive cards",
+    ],
+    technologies: [
+      "React 18",
+      "Tailwind CSS",
+      "Framer Motion",
+      "FastAPI",
+      "Python",
+      "SQLAlchemy",
+      "Pydantic",
+      "PostgreSQL 17",
+      "Groq (Llama 3.3 70B)",
+      "Hugging Face (FLUX.1-schnell)",
+      "JWT & SHA256",
+      "Pexels API",
+    ],
+    repoUrl: "https://github.com/aurabydaniyal/sightspoke",
+    featured: true,
+  },
+  {
     title: "Vision Lens",
     slug: "vision-lens",
     category: "AI Application · Computer Vision · Multimodal",

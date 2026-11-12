@@ -43,6 +43,7 @@ export const overviewCards: OverviewCard[] = [
     text: "Responsive, accessible interfaces for AI-powered products.",
     tags: pick("React", "Next.js", "TypeScript"),
   },
+  project("sightspoke", "AI psychological survey platform with FLUX.1-schnell image generation and Groq behavioral analysis.", 4),
   project("offline-pdf-rag", "Chat with multiple PDFs. Runs locally, no cloud LLM API for the core flow.", 4),
   project("vision-lens", "Live-camera text translation with OCR and an AI assistant. In-Process.", 3),
   project("infinitysign-neon-hand-vfx", "Neon hand effects with MediaPipe, plus laser links between both hands.", 3),

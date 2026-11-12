@@ -1,4 +1,8 @@
-import { CHATBOT_SYSTEM_PROMPT } from "@/lib/chatbot-prompt";
+import {
+  CHATBOT_SYSTEM_PROMPT,
+  formatRetrievedContextMessage,
+  type RetrievedChunkContext,
+} from "@/lib/chatbot-prompt";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -41,24 +45,44 @@ class GroqHttpError extends Error {
   }
 }
 
-async function callGroq(apiKey: string, model: string, history: ChatMessage[]): Promise<string> {
+async function callGroq(
+  apiKey: string,
+  model: string,
+  history: ChatMessage[],
+  retrievedChunks: RetrievedChunkContext[],
+): Promise<string> {
+  const contextMessage = formatRetrievedContextMessage(retrievedChunks);
+
   const payload: Record<string, unknown> = {
     model,
-    messages: [{ role: "system", content: CHATBOT_SYSTEM_PROMPT }, ...history],
-    temperature: 0.35,
+    messages: [
+      { role: "system", content: CHATBOT_SYSTEM_PROMPT },
+      { role: "system", content: contextMessage },
+      ...history,
+    ],
+    temperature: 0.3,
     max_tokens: 1024,
   };
   if (model.startsWith("openai/gpt-oss")) payload.reasoning_effort = "low";
 
-  const response = await fetch(GROQ_API_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify(payload),
-    cache: "no-store",
-  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 25_000);
+
+  let response: Response;
+  try {
+    response = await fetch(GROQ_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeoutId);
+  }
 
   if (!response.ok) {
     let message = `Groq API request failed with status ${response.status}.`;
@@ -86,20 +110,23 @@ async function callGroq(apiKey: string, model: string, history: ChatMessage[]): 
     .trim();
 }
 
-export async function generateGroqChatCompletion(messages: ChatMessage[]): Promise<string> {
+export async function generateGroqChatCompletion(
+  messages: ChatMessage[],
+  retrievedChunks: RetrievedChunkContext[] = [],
+): Promise<string> {
   const { apiKey, model } = getGroqConfig();
 
   if (!apiKey) {
     throw new Error(
-      "GROQ_API_KEY is not configured yet. Please add your valid Groq API key to .env.local and restart the server.",
+      "The AI service is not configured yet. Please ensure GROQ_API_KEY is set on the server.",
     );
   }
 
   const history = messages
-    .slice(-12)
+    .slice(-10)
     .map((m) => ({
       role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
-      content: String(m.content || "").trim().slice(0, 2000),
+      content: String(m.content || "").trim().slice(0, 1500),
     }))
     .filter((m) => m.content.length > 0);
 
@@ -108,7 +135,7 @@ export async function generateGroqChatCompletion(messages: ChatMessage[]): Promi
 
   for (const candidate of candidates) {
     try {
-      return await callGroq(apiKey, candidate, history);
+      return await callGroq(apiKey, candidate, history, retrievedChunks);
     } catch (err) {
       lastError = err;
       const unavailable =
@@ -118,10 +145,10 @@ export async function generateGroqChatCompletion(messages: ChatMessage[]): Promi
   }
 
   if (lastError instanceof GroqHttpError && lastError.status === 401) {
-    throw new Error("The Groq API key was rejected. Please check GROQ_API_KEY in .env.local.");
+    throw new Error("The AI service authentication failed. Please verify the server configuration.");
   }
   if (lastError instanceof GroqHttpError && lastError.status === 429) {
     throw new Error("Rate limit reached. Please wait a moment and try again.");
   }
-  throw lastError instanceof Error ? lastError : new Error("Unable to generate a response right now.");
+  throw new Error("Unable to generate a response right now. Please try again shortly.");
 }
