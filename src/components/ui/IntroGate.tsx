@@ -304,20 +304,23 @@ export default function IntroGate() {
               >
                 {!fibersHidden && (
                   <GhostFibers
-                    glowColor={isDark ? "#d4d4d8" : "#3f3f46"}
+                    glowColor={isDark ? "#e4e4e7" : "#27272a"}
                     lineColor={isDark ? "#ffffff" : "#09090b"}
-                    secondaryColor={isDark ? "#71717a" : "#a1a1aa"}
+                    secondaryColor={isDark ? "#71717a" : "#71717a"}
                     lightMode={!isDark}
-                    threads={isMobile ? 42 : 76}
+                    threads={isMobile ? 54 : 84}
                     layers={isMobile ? 2 : 3}
-                    scale={isMobile ? 0.85 : 1.08}
+                    rotation={isMobile ? 76 : 18}
+                    scale={isMobile ? 1.55 : 1.22}
+                    spread={isMobile ? 1.55 : 1.25}
+                    volume={isMobile ? 1.2 : 0.95}
                     speed={0.45}
-                    particles={isMobile ? 0.35 : 0.55}
-                    sparkle={0.45}
-                    glow={isDark ? 0.72 : 0.55}
-                    brightness={isDark ? 0.92 : 0.85}
-                    vignette={0.35}
-                    grain={0.04}
+                    particles={isMobile ? 0.75 : 0.65}
+                    sparkle={0.5}
+                    glow={isDark ? 0.85 : 0.68}
+                    brightness={isDark ? 1.05 : 0.92}
+                    vignette={0.18}
+                    grain={0.035}
                     mouseInteraction={!isMobile}
                     pulseOnClick={false}
                     paused={phase !== "intro" || fibersHidden}

@@ -884,7 +884,7 @@ img, svg, canvas, video { max-width: 100%; }
   inset: 0;
   background:
     radial-gradient(800px 440px at 50% 48%, var(--glow-sm), transparent 72%),
-    radial-gradient(ellipse 96% 96% at 50% 50%, transparent 38%, color-mix(in srgb, var(--bg) 94%, transparent) 92%, var(--bg) 100%);
+    radial-gradient(ellipse 98% 98% at 50% 50%, transparent 56%, color-mix(in srgb, var(--bg) 48%, transparent) 100%);
 }
 
 .intro-gate__scroll-loader {
