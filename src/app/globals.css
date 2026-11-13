@@ -859,24 +859,22 @@ img, svg, canvas, video { max-width: 100%; }
   background-position: center center;
 }
 
-.intro-gate__threads-wrap {
+.intro-gate__fibers-wrap {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: clamp(320px, 58vh, 560px);
-  transform: translateY(-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   transition: opacity 0.25s ease;
   will-change: opacity;
 }
 
-.intro-gate__threads-wrap.is-hidden {
+.intro-gate__fibers-wrap.is-hidden {
   opacity: 0 !important;
   visibility: hidden;
 }
 
-.intro-gate__threads {
+.intro-gate__fibers {
   width: 100%;
   height: 100%;
 }
