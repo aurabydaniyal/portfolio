@@ -40,7 +40,7 @@ How can I help you today?`;
 
 // Frontend display-only model options (visual selector only; never sent to backend)
 const UI_MODELS = [
-  { name: "Deta Delta 5.5", locked: false },
+  { name: "Deta Delta 5.2", locked: false },
   { name: "Gemini Argon 4", locked: true },
   { name: "Claude Opus 5.5", locked: true },
   { name: "Gpt OSS 6.1", locked: true },
