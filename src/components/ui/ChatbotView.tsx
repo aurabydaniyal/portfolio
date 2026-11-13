@@ -138,7 +138,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
   const [liveSteps, setLiveSteps] = useState<string[]>([]);
-  const [selectedModel, setSelectedModel] = useState<UiModel>("Deta Delta 5.5");
+  const [selectedModel, setSelectedModel] = useState<UiModel>("Deta Delta 5.2");
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
