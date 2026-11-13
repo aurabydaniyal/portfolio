@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, type ReactNode } from "react";
-import { LiquidGlassSurface } from "@/components/ui/LiquidGlassWebGL";
+import GlassSurface from "@/components/GlassSurface";
 import { Brain, Database, Network, ScanEye } from "lucide-react";
 import {
   siFastapi,
@@ -229,10 +229,18 @@ const OrbitSkills = forwardRef<OrbitHandle, { paused?: boolean; revealed?: boole
               }}
               className="orbit__card"
             >
-              <LiquidGlassSurface shape="pill" className="orbit-liquid-glass">
+              <GlassSurface
+                width="max-content"
+                height="auto"
+                borderRadius={999}
+                refraction={false}
+                backgroundOpacity={0.22}
+                saturation={1.7}
+                className="orbit-glass"
+              >
                 <span className="orbit__icon">{s.icon}</span>
                 <span className="orbit__label">{s.name}</span>
-              </LiquidGlassSurface>
+              </GlassSurface>
             </div>
           ))}
         </div>

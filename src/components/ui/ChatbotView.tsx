@@ -5,12 +5,12 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, AlertCircle, Check, ChevronDown } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
+import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
-import { LiquidGlassSurface } from "@/components/ui/LiquidGlassWebGL";
 import { PlaceholdersAndVanishInput } from "@/components/ui/placeholders-and-vanish-input";
 import { useIsDark } from "@/lib/use-theme";
 
-const AGENT_LOGO_SRC = "/agent-sphere-v3.png";
+const AGENT_LOGO_SRC = "/agent-sphere-v4.png";
 
 const AeroShards = dynamic(() => import("@/components/AeroShards"), { ssr: false });
 
@@ -43,12 +43,12 @@ const UI_MODELS = ["Delta 5.2", "Delta 4.0", "Delta 3.8", "Delta 3.2"] as const;
 type UiModel = (typeof UI_MODELS)[number];
 
 const CHAT_PLACEHOLDERS = [
-  "Daniyal's Projects and Contact",
-  "Who is Daniyal?",
-  "What does Daniyal do?",
-  "What are Daniyal's technical skills?",
-  "What AI, RAG & Computer Vision projects has he built?",
-  "How can I contact Daniyal?",
+  "Ask about Daniyal's Projects and Contact...",
+  "Who is Muhammad Daniyal?",
+  "What AI, Computer Vision & RAG systems has he built?",
+  "What are Daniyal's technical skills & experience?",
+  "How does Qdrant vector search work in RAG?",
+  "Ask any Python, CS, or AI question...",
 ];
 
 const STOP = new Set(
@@ -72,10 +72,10 @@ function extractKeywords(question: string): string[] {
 function BotAvatar() {
   return (
     <span className="chat-avatar" aria-hidden="true">
-      <LiquidGlassSurface shape="circle" className="chat-avatar__liquid">
+      <GlassSurface width={36} height={36} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={AGENT_LOGO_SRC} alt="" width={28} height={28} decoding="async" />
-      </LiquidGlassSurface>
+        <img src={AGENT_LOGO_SRC} alt="" width={30} height={30} decoding="async" />
+      </GlassSurface>
     </span>
   );
 }
@@ -345,10 +345,10 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
           </button>
           <div className="chat-header__identity">
             <span className="chat-header__avatar" aria-hidden="true">
-              <LiquidGlassSurface shape="circle" className="chat-header__liquid">
+              <GlassSurface width={40} height={40} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={AGENT_LOGO_SRC} alt="" width={32} height={32} decoding="async" />
-              </LiquidGlassSurface>
+                <img src={AGENT_LOGO_SRC} alt="" width={34} height={34} decoding="async" />
+              </GlassSurface>
             </span>
             <h1 className="chat-header__title">DETA AI</h1>
           </div>

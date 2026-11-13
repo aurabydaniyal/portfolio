@@ -13,7 +13,7 @@ export default function AboutSection() {
             <EncryptedText text="Practical AI, built end to end." revealDelayMs={38} encryptedClassName="enc-scramble" revealedClassName="enc-revealed" />
           </h2>
           <p className="lead">
-            I&apos;m {siteConfig.name}, an aspiring AI Engineer and BS Computer Science student focused on turning modern AI
+            I&apos;m {siteConfig.name}, an AI Engineer and BS Computer Science student focused on turning modern AI
             models into useful applications. I work across LLM-powered features, Retrieval-Augmented Generation (RAG),
             computer-vision models and full-stack web development.
           </p>
