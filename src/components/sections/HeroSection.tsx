@@ -1,7 +1,7 @@
 import { siteConfig } from "@/data/site-config";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { EncryptedText } from "@/components/ui/encrypted-text";
-import Tilt from "@/components/ui/Tilt";
+import { PinContainer } from "@/components/ui/3d-pin";
 
 export default function HeroSection() {
   return (
@@ -44,7 +44,10 @@ export default function HeroSection() {
         </div>
 
         <div className="hero-enter" style={{ ["--i" as string]: 3 }}>
-        <Tilt max={7}>
+        <PinContainer
+          title="github.com/aurabydaniyal"
+          href={siteConfig.githubUrl || "https://github.com/aurabydaniyal"}
+        >
         <div className="window mono" role="img" aria-label="Illustrative graphic: computer-vision detection, OCR overlay, retrieval nodes and an API snippet. Not a real product screenshot.">
           <div className="window-bar">
             <i /><i /><i />
@@ -77,7 +80,7 @@ export default function HeroSection() {
             <p className="illus-note">Illustrative graphic — not a live product.</p>
           </div>
         </div>
-        </Tilt>
+        </PinContainer>
         </div>
       </div>
     </section>
