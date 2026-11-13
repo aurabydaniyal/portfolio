@@ -2,11 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowLeft, ArrowUp, AlertCircle, Briefcase, Brain, Code, Cpu, Mail, UserRound } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, AlertCircle, Briefcase, Brain, Check, ChevronDown, Code, Cpu, Mail, UserRound } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
 import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { PlaceholdersAndVanishInput } from "@/components/ui/placeholders-and-vanish-input";
 import { INITIAL_FAQS } from "@/lib/chatbot-prompt";
 import { useIsDark } from "@/lib/use-theme";
 
@@ -34,7 +35,23 @@ interface SourceInfo {
   score: number;
 }
 
-const GREETING = "Hi! I'm Daniyal's Bot. Ask me anything about his work, skills or projects.";
+const GREETING = `Hey there! 👋 I'm DETA AI, developed by Daniyal.
+
+I'm here to help you explore his projects, technical skills, experience, and work. You can also ask me about programming, Computer Science, AI, technology, or anything else you'd like to learn.
+
+What would you like to know?`;
+
+// Frontend display-only model options (visual selector only; never sent to backend)
+const UI_MODELS = ["Delta 3.2", "Delta 4.0", "Delta 3.8"] as const;
+type UiModel = (typeof UI_MODELS)[number];
+
+const CHAT_PLACEHOLDERS = [
+  "Message DETA AI — ask about Daniyal's projects...",
+  "What AI, Computer Vision & RAG systems has he built?",
+  "Ask a Python, Data Structures, or ML question...",
+  "Tell me about Daniyal's skills & experience...",
+  "How does Qdrant vector search work in RAG?",
+];
 
 const FAQ_ICONS = [UserRound, Briefcase, Code, Cpu, Brain, Mail];
 
@@ -116,16 +133,39 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const router = useRouter();
   const isDark = useIsDark();
   const [messages, setMessages] = useState<ChatItem[]>([]);
-  const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
   const [liveSteps, setLiveSteps] = useState<string[]>([]);
+  const [selectedModel, setSelectedModel] = useState<UiModel>("Delta 3.2");
+  const [modelMenuOpen, setModelMenuOpen] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const modelMenuRef = useRef<HTMLDivElement>(null);
+  const modelTriggerRef = useRef<HTMLButtonElement>(null);
   const busyRef = useRef(false);
+
+  useEffect(() => {
+    if (!modelMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (modelMenuRef.current && !modelMenuRef.current.contains(e.target as Node)) {
+        setModelMenuOpen(false);
+      }
+    };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setModelMenuOpen(false);
+        modelTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [modelMenuOpen]);
 
   useEffect(() => {
     try {
@@ -182,13 +222,6 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, isLoading]);
 
-  useEffect(() => {
-    const el = textareaRef.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
-  }, [input]);
-
   const handleBack = useCallback(() => {
     try {
       sessionStorage.setItem("portfolio_launched", "1");
@@ -207,7 +240,6 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
       const text = raw.trim();
       if (!text || busyRef.current) return;
       busyRef.current = true;
-      setInput("");
 
       const history = [
         ...(base ?? messages).filter((m) => !m.isError),
@@ -281,13 +313,6 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
     send(lastUser.content, messages.slice(0, idx - 1));
   };
 
-  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault();
-      send(input);
-    }
-  };
-
   const showFaqs = messages.length === 0;
 
   return (
@@ -331,7 +356,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
                 <img src={AGENT_LOGO_SRC} alt="" width={34} height={34} decoding="async" />
               </GlassSurface>
             </span>
-            <h1 className="chat-header__title">Daniyal&apos;s Bot</h1>
+            <h1 className="chat-header__title">DETA AI</h1>
           </div>
           <AnimatedThemeToggler className="theme-toggle" aria-label="Toggle light / dark theme" duration={550} />
         </div>
@@ -343,7 +368,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             <BotAvatar />
             <div className="chat-bot-col">
               <div className="chat-bubble chat-bubble--bot">
-                <p className="chat-msg__p">{GREETING}</p>
+                {renderFormattedContent(GREETING)}
               </div>
             </div>
           </div>
@@ -449,28 +474,81 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
       </main>
 
       <footer className="chat-dock">
-        <form
-          className="chat-composer"
-          onSubmit={(e) => {
-            e.preventDefault();
-            send(input);
+        <PlaceholdersAndVanishInput
+          placeholders={CHAT_PLACEHOLDERS}
+          disabled={isLoading}
+          ariaLabel="Message DETA AI"
+          onSubmit={(_e, submittedValue) => {
+            if (submittedValue) send(submittedValue);
           }}
-        >
-          <textarea
-            ref={textareaRef}
-            rows={1}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={onKeyDown}
-            placeholder="Message Daniyal's Bot"
-            className="chat-composer__input"
-            aria-label="Message Daniyal's Bot"
-            enterKeyHint="send"
-          />
-          <button type="submit" className="chat-composer__send" disabled={!input.trim() || isLoading} aria-label="Send message">
-            <ArrowUp size={18} aria-hidden="true" />
-          </button>
-        </form>
+          bottomToolbar={
+            <div ref={modelMenuRef} className="chat-model-picker">
+              {modelMenuOpen && (
+                <div
+                  className="chat-model-menu"
+                  role="listbox"
+                  aria-label="Select model"
+                  onKeyDown={(e) => {
+                    const options = Array.from(
+                      e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'),
+                    );
+                    const idx = options.indexOf(document.activeElement as HTMLButtonElement);
+                    if (e.key === "ArrowDown") {
+                      e.preventDefault();
+                      options[(idx + 1) % options.length]?.focus();
+                    } else if (e.key === "ArrowUp") {
+                      e.preventDefault();
+                      options[(idx - 1 + options.length) % options.length]?.focus();
+                    }
+                  }}
+                >
+                  {UI_MODELS.map((model) => {
+                    const isSelected = selectedModel === model;
+                    return (
+                      <button
+                        key={model}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        className={`chat-model-option${isSelected ? " is-selected" : ""}`}
+                        onClick={() => {
+                          setSelectedModel(model);
+                          setModelMenuOpen(false);
+                          modelTriggerRef.current?.focus();
+                        }}
+                      >
+                        <span className="chat-model-option__name">{model}</span>
+                        <span className="chat-model-option__check" aria-hidden="true">
+                          {isSelected && <Check size={14} strokeWidth={2.4} />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <button
+                ref={modelTriggerRef}
+                type="button"
+                className={`chat-model-trigger${modelMenuOpen ? " is-open" : ""}`}
+                onClick={() => setModelMenuOpen((open) => !open)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown" && !modelMenuOpen) {
+                    e.preventDefault();
+                    setModelMenuOpen(true);
+                  }
+                }}
+                aria-haspopup="listbox"
+                aria-expanded={modelMenuOpen}
+                aria-label={`Model selector: ${selectedModel}`}
+              >
+                <span className="chat-model-trigger__dot" aria-hidden="true" />
+                <span className="chat-model-trigger__label">{selectedModel}</span>
+                <ChevronDown size={14} className="chat-model-trigger__chevron" aria-hidden="true" />
+              </button>
+            </div>
+          }
+        />
       </footer>
     </div>
   );

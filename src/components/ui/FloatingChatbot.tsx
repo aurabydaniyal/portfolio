@@ -141,8 +141,8 @@ export default function FloatingChatbot() {
           type="button"
           className="floating-chatbot__btn"
           onClick={handleLaunchClick}
-          aria-label="Open Daniyal's Bot"
-          title="Open Daniyal's Bot"
+          aria-label="Open DETA AI"
+          title="Open DETA AI"
         >
           <span className="floating-chatbot__glow" aria-hidden="true" />
           <GlassSurface
@@ -174,7 +174,7 @@ export default function FloatingChatbot() {
           className="chatbot-launch-portal"
           role="dialog"
           aria-modal="true"
-          aria-label="Launching Daniyal's Bot"
+          aria-label="Launching DETA AI"
         >
           <div
             className={`chatbot-launch-portal__stage${backToTopVisible ? " shifted-up" : ""}`}
@@ -230,7 +230,7 @@ export default function FloatingChatbot() {
           className="chatbot-fullscreen-layer"
           role="dialog"
           aria-modal="true"
-          aria-label="Daniyal's Bot"
+          aria-label="DETA AI"
         >
           <ChatbotView
             onBack={() => {
