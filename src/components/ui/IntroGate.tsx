@@ -17,6 +17,10 @@ const Hyperspeed = dynamic(() => import("@/components/Hyperspeed"), {
   ssr: false,
 });
 
+const WebThreads = dynamic(() => import("@/components/WebThreads"), {
+  ssr: false,
+});
+
 const LOADING_STATES = [
   { text: "Initializing Muhammad Daniyal's Portfolio..." },
   { text: "Establishing AI Engineering Environment..." },
@@ -51,10 +55,12 @@ export default function IntroGate() {
   const [fogVisible, setFogVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [threadsHidden, setThreadsHidden] = useState(false);
   const [loaderStep, setLoaderStep] = useState(0);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRimRef = useRef<HTMLDivElement>(null);
+  const threadsWrapRef = useRef<HTMLDivElement>(null);
   const orbitRef = useRef<OrbitHandle>(null);
   const phaseRef = useRef<Phase>("intro");
   const timersRef = useRef<number[]>([]);
@@ -206,6 +212,12 @@ export default function IntroGate() {
         frameRimRef.current.style.borderRadius = `${box.radius.toFixed(1)}px`;
         frameRimRef.current.style.opacity = (1 - eased * 0.85).toFixed(3);
       }
+      if (threadsWrapRef.current) {
+        const fadeOpacity = Math.max(0, 1 - eased * 1.45);
+        threadsWrapRef.current.style.opacity = fadeOpacity.toFixed(3);
+      }
+      const shouldHideThreads = p >= 0.7;
+      setThreadsHidden((prev) => (prev === shouldHideThreads ? prev : shouldHideThreads));
       if (p >= 0.88 && !expanded) setExpanded(true);
       else if (p < 0.72 && expanded) setExpanded(false);
     },
@@ -286,6 +298,44 @@ export default function IntroGate() {
           stageUnder={
             <div className="intro-gate__backdrop" aria-hidden="true">
               <div className="intro-gate__grid" />
+              <div
+                ref={threadsWrapRef}
+                className={`intro-gate__threads-wrap${threadsHidden ? " is-hidden" : ""}`}
+              >
+                {!threadsHidden && (
+                  <WebThreads
+                    colors={
+                      isDark
+                        ? ["#ffffff", "#d4d4d8", "#71717a"]
+                        : ["#09090b", "#3f3f46", "#71717a"]
+                    }
+                    coreColor={isDark ? "#ffffff" : "#09090b"}
+                    lightMode={!isDark}
+                    threadCount={isMobile ? 5 : 8}
+                    speed={0.22}
+                    frequency={4.6}
+                    spread={0.22}
+                    taper={0.9}
+                    position={0.5}
+                    pinch={0.5}
+                    nodes={1}
+                    glow={isDark ? 0.024 : 0.02}
+                    thickness={1.15}
+                    brightness={isDark ? 0.72 : 0.65}
+                    opacity={isDark ? 0.9 : 0.78}
+                    depth={0.35}
+                    pulses={0.25}
+                    shimmer
+                    fade={0.14}
+                    grain={0.03}
+                    mouseInteraction={!isMobile}
+                    pulseOnClick={false}
+                    paused={phase !== "intro" || threadsHidden}
+                    dpr={isMobile ? 1 : 1.35}
+                    className="intro-gate__threads"
+                  />
+                )}
+              </div>
               <div className="intro-gate__vignette" />
               <div className="intro-gate__scroll-loader mono">
                 <LatticeLoader

@@ -104,15 +104,6 @@ function Card({ p, isMobile, inStack = false }: { p: Project; isMobile: boolean;
           holdMs={1200}
           className="project-slide-commit"
         />
-        <a
-          href={GITHUB_REPOS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn project-click-btn"
-        >
-          <GitHubIcon width={16} height={16} />
-          Click To See →
-        </a>
       </div>
       <div className="project-flip-hint mono" aria-hidden="true">
         <span className="project-flip-hint__dot" />
