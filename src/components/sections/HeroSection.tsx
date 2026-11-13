@@ -77,7 +77,7 @@ export default function HeroSection() {
                 <br />→ {"{ text, boxes }"}
               </div>
             </div>
-            <p className="illus-note">Illustrative graphic — not a live product.</p>
+            <p className="illus-note">Hover or Touch to Action</p>
           </div>
         </div>
         </PinContainer>
