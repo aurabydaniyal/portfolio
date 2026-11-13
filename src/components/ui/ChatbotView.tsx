@@ -3,12 +3,11 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, AlertCircle, Briefcase, Brain, Check, ChevronDown, Code, Cpu, Mail, UserRound } from "lucide-react";
+import { ArrowLeft, AlertCircle, Check, ChevronDown } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
-import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { LiquidGlassSurface } from "@/components/ui/LiquidGlassWebGL";
 import { PlaceholdersAndVanishInput } from "@/components/ui/placeholders-and-vanish-input";
-import { INITIAL_FAQS } from "@/lib/chatbot-prompt";
 import { useIsDark } from "@/lib/use-theme";
 
 const AGENT_LOGO_SRC = "/agent-sphere-v3.png";
@@ -35,25 +34,22 @@ interface SourceInfo {
   score: number;
 }
 
-const GREETING = `Hey there! 👋 I'm DETA AI, developed by Daniyal.
+const GREETING = `Hey there! 👋 I'm DETA AI, developed by Muhammad Daniyal.
 
-I'm here to help you explore his projects, technical skills, experience, and work. You can also ask me about programming, Computer Science, AI, technology, or anything else you'd like to learn.
-
-What would you like to know?`;
+How can I help you today?`;
 
 // Frontend display-only model options (visual selector only; never sent to backend)
-const UI_MODELS = ["Delta 3.2", "Delta 4.0", "Delta 3.8"] as const;
+const UI_MODELS = ["Delta 5.2", "Delta 4.0", "Delta 3.8", "Delta 3.2"] as const;
 type UiModel = (typeof UI_MODELS)[number];
 
 const CHAT_PLACEHOLDERS = [
-  "Message DETA AI — ask about Daniyal's projects...",
-  "What AI, Computer Vision & RAG systems has he built?",
-  "Ask a Python, Data Structures, or ML question...",
-  "Tell me about Daniyal's skills & experience...",
-  "How does Qdrant vector search work in RAG?",
+  "Daniyal's Projects and Contact",
+  "Who is Daniyal?",
+  "What does Daniyal do?",
+  "What are Daniyal's technical skills?",
+  "What AI, RAG & Computer Vision projects has he built?",
+  "How can I contact Daniyal?",
 ];
-
-const FAQ_ICONS = [UserRound, Briefcase, Code, Cpu, Brain, Mail];
 
 const STOP = new Set(
   "a an and are as at be by can could did do does for from has have he her him his how i if in is it its me my of on or our she so tell that the their them they this to us was we what when where which who why will with would you your about please daniyal daniyals".split(" "),
@@ -76,10 +72,10 @@ function extractKeywords(question: string): string[] {
 function BotAvatar() {
   return (
     <span className="chat-avatar" aria-hidden="true">
-      <GlassSurface width={36} height={36} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
+      <LiquidGlassSurface shape="circle" className="chat-avatar__liquid">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={AGENT_LOGO_SRC} alt="" width={30} height={30} decoding="async" />
-      </GlassSurface>
+        <img src={AGENT_LOGO_SRC} alt="" width={28} height={28} decoding="async" />
+      </LiquidGlassSurface>
     </span>
   );
 }
@@ -137,7 +133,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
   const [liveSteps, setLiveSteps] = useState<string[]>([]);
-  const [selectedModel, setSelectedModel] = useState<UiModel>("Delta 3.2");
+  const [selectedModel, setSelectedModel] = useState<UiModel>("Delta 5.2");
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
@@ -313,8 +309,6 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
     send(lastUser.content, messages.slice(0, idx - 1));
   };
 
-  const showFaqs = messages.length === 0;
-
   return (
     <div ref={pageRef} className="chat-page">
       <div className="chat-page__bg" aria-hidden="true">
@@ -351,10 +345,10 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
           </button>
           <div className="chat-header__identity">
             <span className="chat-header__avatar" aria-hidden="true">
-              <GlassSurface width={40} height={40} borderRadius={999} refraction={false} backgroundOpacity={0.3} saturation={1.8} className="chat-avatar__glass">
+              <LiquidGlassSurface shape="circle" className="chat-header__liquid">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={AGENT_LOGO_SRC} alt="" width={34} height={34} decoding="async" />
-              </GlassSurface>
+                <img src={AGENT_LOGO_SRC} alt="" width={32} height={32} decoding="async" />
+              </LiquidGlassSurface>
             </span>
             <h1 className="chat-header__title">DETA AI</h1>
           </div>
@@ -372,39 +366,6 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
               </div>
             </div>
           </div>
-
-          {showFaqs && (
-            <div className="chat-faqs" aria-label="Suggested questions">
-              {INITIAL_FAQS.map((faq, i) => {
-                const Icon = FAQ_ICONS[i % FAQ_ICONS.length];
-                return (
-                  <button
-                    key={faq.label}
-                    type="button"
-                    className="chat-faq"
-                    style={{ animationDelay: `${120 + i * 70}ms` }}
-                    onClick={() => send(faq.prompt)}
-                    disabled={isLoading}
-                  >
-                    <GlassSurface
-                      width="100%"
-                      height="auto"
-                      borderRadius={18}
-                      refraction={false}
-                      backgroundOpacity={0.2}
-                      saturation={1.6}
-                      className="chat-faq__glass"
-                    >
-                      <span className="chat-faq__icon" aria-hidden="true">
-                        <Icon size={16} />
-                      </span>
-                      <span className="chat-faq__label">{faq.label}</span>
-                    </GlassSurface>
-                  </button>
-                );
-              })}
-            </div>
-          )}
 
           {messages.map((m) =>
             m.role === "user" ? (

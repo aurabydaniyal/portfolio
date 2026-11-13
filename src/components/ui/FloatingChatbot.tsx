@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import FlyingButton from "@/components/FlyingButton";
-import GlassSurface from "@/components/GlassSurface";
+import { LiquidGlassSurface } from "@/components/ui/LiquidGlassWebGL";
 import ChatbotView from "@/components/ui/ChatbotView";
 import { useIsDark } from "@/lib/use-theme";
 
@@ -145,25 +145,17 @@ export default function FloatingChatbot() {
           title="Open DETA AI"
         >
           <span className="floating-chatbot__glow" aria-hidden="true" />
-          <GlassSurface
-            width={60}
-            height={60}
-            borderRadius={999}
-            refraction={false}
-            backgroundOpacity={0.3}
-            saturation={1.8}
-            className="floating-chatbot__glass"
-          >
+          <LiquidGlassSurface shape="circle" className="floating-chatbot__liquid">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={AGENT_LOGO_SRC}
               alt=""
-              width={50}
-              height={50}
+              width={48}
+              height={48}
               className="floating-chatbot__logo"
               decoding="async"
             />
-          </GlassSurface>
+          </LiquidGlassSurface>
           <span className="floating-chatbot__pulse" aria-hidden="true" />
         </button>
       </div>

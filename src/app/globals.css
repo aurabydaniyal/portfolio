@@ -2085,10 +2085,74 @@ html:not(.dark) .project-scroll-stack .card {
 
 
 /* ==========================================================================
-   Glass pills / avatars (React Bits GlassSurface), agent chat, folder, cursors
+   WebGL2 SDF Liquid Glass Pills / Avatars + Glass Surfaces
    ========================================================================== */
 
-/* --- Landing-page skill orbit: reflective glass pills --- */
+.liquid-glass-ui {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--glass-border) 115%, rgba(255, 255, 255, 0.25));
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.08) 100%),
+    color-mix(in srgb, var(--surface) 74%, transparent);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    0 10px 26px -10px rgba(0, 0, 0, 0.65);
+  transition:
+    transform 0.28s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    filter 0.28s ease;
+}
+html:not(.dark) .liquid-glass-ui {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 245, 247, 0.62) 55%, rgba(255, 255, 255, 0.84) 100%),
+    color-mix(in srgb, var(--surface) 84%, transparent);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.08),
+    0 10px 24px -12px rgba(0, 0, 0, 0.28);
+}
+.liquid-glass-ui--circle {
+  border-radius: 50%;
+}
+.liquid-glass-ui__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+}
+html:not(.dark) .liquid-glass-ui__canvas {
+  opacity: 0.56;
+  mix-blend-mode: multiply;
+}
+.liquid-glass-ui__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 65% at 24% 8%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 56%),
+    radial-gradient(90% 45% at 78% 96%, rgba(255, 255, 255, 0.16), transparent 62%);
+}
+.liquid-glass-ui__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Landing-page skill orbit: WebGL2 liquid-glass pills --- */
 .orbit__card {
   padding: 0;
   gap: 0;
@@ -2099,42 +2163,51 @@ html:not(.dark) .project-scroll-stack .card {
   -webkit-backdrop-filter: none;
 }
 .orbit__card:hover { background: none; box-shadow: none; border-color: transparent; }
-.orbit-glass.glass-surface {
-  display: inline-flex;
-  backdrop-filter: blur(8px) saturate(1.3);
-  -webkit-backdrop-filter: blur(8px) saturate(1.3);
-  transition: filter 0.3s var(--ease-smooth, cubic-bezier(0.22, 1, 0.36, 1));
-}
-@media (max-width: 700px) {
-  .orbit-glass.glass-surface {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-  }
-}
-.orbit-glass .glass-surface__content {
-  width: auto;
-  height: auto;
+.orbit-liquid-glass .liquid-glass-ui__content {
   padding: 8px 16px;
   gap: 8px;
   color: var(--text);
   white-space: nowrap;
 }
-.orbit__card:hover .orbit-glass { filter: brightness(1.18) drop-shadow(0 0 12px var(--glow-md)); }
+.orbit__card:hover .orbit-liquid-glass {
+  border-color: var(--accent);
+  filter: brightness(1.16) drop-shadow(0 0 14px var(--glow-md));
+}
 @media (max-width: 700px) {
-  .orbit-glass .glass-surface__content { padding: 6px 13px; gap: 6px; }
+  .orbit-liquid-glass .liquid-glass-ui__content { padding: 6px 13px; gap: 6px; }
 }
 
-/* --- Agent logo circles: glass --- */
+/* --- Agent logo circles: WebGL2 liquid-glass orbs --- */
 .floating-chatbot__btn {
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-.floating-chatbot__btn:hover { filter: drop-shadow(0 0 16px var(--glow-lg)); }
-.floating-chatbot__glass .glass-surface__content,
-.brand-glass .glass-surface__content,
-.chat-avatar__glass .glass-surface__content { padding: 0; }
+.floating-chatbot__btn:hover { filter: drop-shadow(0 0 18px var(--glow-lg)); }
+.floating-chatbot__liquid {
+  width: 60px;
+  height: 60px;
+}
+.chat-header__liquid {
+  width: 40px;
+  height: 40px;
+}
+.chat-avatar__liquid {
+  width: 36px;
+  height: 36px;
+}
+.floating-chatbot__liquid .liquid-glass-ui__content,
+.chat-header__liquid .liquid-glass-ui__content,
+.chat-avatar__liquid .liquid-glass-ui__content {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+.floating-chatbot__liquid .liquid-glass-ui__canvas,
+.chat-header__liquid .liquid-glass-ui__canvas,
+.chat-avatar__liquid .liquid-glass-ui__canvas {
+  opacity: 0.88;
+}
 .brand-logo-wrap {
   width: 40px;
   height: 40px;
@@ -2145,6 +2218,33 @@ html:not(.dark) .project-scroll-stack .card {
   -webkit-backdrop-filter: none;
 }
 .brand-logo-img { width: 32px; height: 32px; }
+
+.liquid-glass-controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 11px;
+  color: var(--text-2);
+}
+.liquid-glass-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.liquid-glass-controls input[type="range"] {
+  accent-color: var(--accent);
+}
 
 /* --- Chat: WhatsApp-style avatar beside bot messages --- */
 .chat-avatar {
