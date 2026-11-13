@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, AlertCircle, Check, ChevronDown } from "lucide-react";
+import { ArrowLeft, AlertCircle, Check, ChevronDown, Lock } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
 import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
@@ -39,8 +39,13 @@ const GREETING = `Hey there! 👋 I'm DETA AI, developed by Muhammad Daniyal.
 How can I help you today?`;
 
 // Frontend display-only model options (visual selector only; never sent to backend)
-const UI_MODELS = ["Delta 5.2", "Delta 4.0", "Delta 3.8", "Delta 3.2"] as const;
-type UiModel = (typeof UI_MODELS)[number];
+const UI_MODELS = [
+  { name: "Deta Delta 5.5", locked: false },
+  { name: "Gemini Argon 4", locked: true },
+  { name: "Claude Opus 5.5", locked: true },
+  { name: "Gpt OSS 6.1", locked: true },
+] as const;
+type UiModel = (typeof UI_MODELS)[number]["name"];
 
 const CHAT_PLACEHOLDERS = [
   "Ask about Daniyal's Projects and Contact...",
@@ -133,7 +138,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [isMobile, setIsMobile] = useState(false);
   const [shardsFailed, setShardsFailed] = useState(false);
   const [liveSteps, setLiveSteps] = useState<string[]>([]);
-  const [selectedModel, setSelectedModel] = useState<UiModel>("Delta 5.2");
+  const [selectedModel, setSelectedModel] = useState<UiModel>("Deta Delta 5.5");
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
 
   const pageRef = useRef<HTMLDivElement>(null);
@@ -464,23 +469,30 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
                   }}
                 >
                   {UI_MODELS.map((model) => {
-                    const isSelected = selectedModel === model;
+                    const isSelected = selectedModel === model.name;
                     return (
                       <button
-                        key={model}
+                        key={model.name}
                         type="button"
                         role="option"
                         aria-selected={isSelected}
-                        className={`chat-model-option${isSelected ? " is-selected" : ""}`}
+                        aria-disabled={model.locked || undefined}
+                        disabled={model.locked}
+                        className={`chat-model-option${isSelected ? " is-selected" : ""}${model.locked ? " is-locked" : ""}`}
                         onClick={() => {
-                          setSelectedModel(model);
+                          if (model.locked) return;
+                          setSelectedModel(model.name);
                           setModelMenuOpen(false);
                           modelTriggerRef.current?.focus();
                         }}
                       >
-                        <span className="chat-model-option__name">{model}</span>
+                        <span className="chat-model-option__name">{model.name}</span>
                         <span className="chat-model-option__check" aria-hidden="true">
-                          {isSelected && <Check size={14} strokeWidth={2.4} />}
+                          {model.locked ? (
+                            <Lock size={13} strokeWidth={2.1} />
+                          ) : (
+                            isSelected && <Check size={14} strokeWidth={2.4} />
+                          )}
                         </span>
                       </button>
                     );
