@@ -1,5 +1,5 @@
 import { siteConfig } from "@/data/site-config";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import HeroContactCard from "@/components/ui/HeroContactCard";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { PinContainer } from "@/components/ui/3d-pin";
 
@@ -29,18 +29,16 @@ export default function HeroSection() {
           <div className="cta-row hero-enter" style={{ ["--i" as string]: 4 }}>
             <a href="#work" className="btn btn-primary">Explore Projects →</a>
             <a href="#contact" className="btn">Get in Touch</a>
-            {siteConfig.githubUrl && (
-              <a href={siteConfig.githubUrl} className="btn btn-social" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><GitHubIcon /> GitHub</a>
-            )}
-            {siteConfig.linkedinUrl && (
-              <a href={siteConfig.linkedinUrl} className="btn btn-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><LinkedInIcon /> LinkedIn</a>
-            )}
           </div>
           <ul className="chips hero-enter" style={{ listStyle: "none", padding: 0, margin: 0, ["--i" as string]: 5 }}>
             {["AI APPLICATIONS", "COMPUTER VISION", "LLM + RAG", "FULL-STACK DEVELOPMENT"].map((c) => (
               <li key={c} className="chip">{c}</li>
             ))}
           </ul>
+        </div>
+
+        <div className="hero-contact-slot hero-contact-slot--mobile hero-enter" style={{ ["--i" as string]: 3 }}>
+          <HeroContactCard />
         </div>
 
         <div className="hero-enter" style={{ ["--i" as string]: 3 }}>

@@ -17,6 +17,7 @@ import FloatingChatbot from "@/components/ui/FloatingChatbot";
 import PortfolioBackground from "@/components/ui/PortfolioBackground";
 import GradualBlur from "@/components/GradualBlur";
 import IntroGate from "@/components/ui/IntroGate";
+import HeroContactCard from "@/components/ui/HeroContactCard";
 
 export default function Home() {
   return (
@@ -30,6 +31,9 @@ export default function Home() {
         <main>
           <HeroSection />
           <TechLoopSection />
+          <div className="hero-contact-slot hero-contact-slot--desktop container">
+            <HeroContactCard />
+          </div>
           <AboutSection />
           <OverviewSection />
           <SkillsSection />

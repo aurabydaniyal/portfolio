@@ -90,6 +90,25 @@ export default function SkillsSection() {
             </ul>
           </div>
         </Reveal>
+
+        <Reveal>
+          <div className="fw-cube-stage" aria-label="Core frameworks 3D showcase: Next.js, FastAPI, React, LangChain, Tailwind CSS, Flutter">
+            <p className="eyebrow fw-cube-label">Core Frameworks</p>
+            <div className="fw-cube-wrap">
+              <div className="fw-cube-glow" aria-hidden="true" />
+              <div className="fw-cube-container">
+                <div className="fw-cube">
+                  <div className="fw-cube__face fw-cube__front"><span>Next.js</span></div>
+                  <div className="fw-cube__face fw-cube__back"><span>FastAPI</span></div>
+                  <div className="fw-cube__face fw-cube__right"><span>React</span></div>
+                  <div className="fw-cube__face fw-cube__left"><span>LangChain</span></div>
+                  <div className="fw-cube__face fw-cube__top"><span>Tailwind CSS</span></div>
+                  <div className="fw-cube__face fw-cube__bottom"><span>Flutter</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
