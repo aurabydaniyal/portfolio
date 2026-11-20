@@ -28,14 +28,14 @@ export default function HeroContactCard() {
         setOpen((prev) => !prev);
       }}
       role="region"
-      aria-label="Contact links card"
+      aria-label="Explore digital profiles"
     >
       <div className="hcc__boxshadow" aria-hidden="true" />
       <div className="hcc__main">
         <div className="hcc__top" aria-hidden="true" />
         <div className="hcc__side hcc__left" aria-hidden="true" />
         <div className="hcc__side hcc__right" aria-hidden="true" />
-        <div className="hcc__title">CONTACT</div>
+        <div className="hcc__title">EXPLORE</div>
         <div className="hcc__buttons">
           {siteConfig.githubUrl && (
             <a
