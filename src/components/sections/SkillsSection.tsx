@@ -1,9 +1,31 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Reveal from "@/components/ui/Reveal";
-import Tilt from "@/components/ui/Tilt";
 import { EncryptedText } from "@/components/ui/encrypted-text";
+import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { foundations, skillCategories } from "@/data/skills";
 
+function chunkItems<T>(items: T[], size: number): T[][] {
+  const rows: T[][] = [];
+  for (let i = 0; i < items.length; i += size) {
+    rows.push(items.slice(i, i + size));
+  }
+  return rows;
+}
+
 export default function SkillsSection() {
+  const [isSingleCol, setIsSingleCol] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsSingleCol(window.innerWidth <= 680);
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  const skillRows = chunkItems(skillCategories, isSingleCol ? 1 : 2);
+
   return (
     <section id="stack" className="section">
       <div className="container">
@@ -19,29 +41,44 @@ export default function SkillsSection() {
             <span><i className="f" />Foundations / exploring</span>
           </div>
         </Reveal>
-        <div className="grid-2">
-          {skillCategories.map((c, i) => (
-            <Reveal key={c.id} delay={(i % 2) * 100}>
-              <Tilt max={5}>
-              <article className="card skill-card" style={{ height: "100%" }}>
-                <h3>{c.title}</h3>
-                <p>{c.summary}</p>
-                <ul className="badges" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-                  {c.items.map((s) => (
-                    <li key={s.name} className={`badge ${s.tier}`} title={s.note}>
-                      {s.name}
-                      {s.level && <small className="level">{s.level}</small>}
-                    </li>
-                  ))}
-                </ul>
-                {c.alsoExplored && (
-                  <p className="more"><b>Also explored</b>{c.alsoExplored.join(" · ")}</p>
-                )}
-              </article>
-              </Tilt>
-            </Reveal>
+
+        <ScrollStack
+          useWindowScroll={true}
+          smoothScroll={false}
+          itemDistance={isSingleCol ? 56 : 76}
+          itemStackDistance={18}
+          stackPosition="88px"
+          itemScale={0.025}
+          baseScale={0.94}
+          dimAmount={0.07}
+          holdDistance={28}
+          className="project-scroll-stack skill-scroll-stack"
+        >
+          {skillRows.map((row) => (
+            <ScrollStackItem key={row.map((c) => c.id).join("-")} itemClassName="project-stack-item">
+              <div className={row.length > 1 ? "grid-2" : "stack-single"}>
+                {row.map((c) => (
+                  <article key={c.id} className="card skill-card" style={{ height: "100%" }}>
+                    <h3>{c.title}</h3>
+                    <p>{c.summary}</p>
+                    <ul className="badges" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+                      {c.items.map((s) => (
+                        <li key={s.name} className={`badge ${s.tier}`} title={s.note}>
+                          {s.name}
+                          {s.level && <small className="level">{s.level}</small>}
+                        </li>
+                      ))}
+                    </ul>
+                    {c.alsoExplored && (
+                      <p className="more"><b>Also explored</b>{c.alsoExplored.join(" · ")}</p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </ScrollStackItem>
           ))}
-        </div>
+        </ScrollStack>
+
         <Reveal>
           <div className="card foundations">
             <h3 style={{ margin: "0 0 6px", fontSize: 18 }}>Foundations / currently studying</h3>

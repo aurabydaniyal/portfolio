@@ -8,6 +8,7 @@ import ThoughtLine from "@/components/ThoughtLine";
 import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { PlaceholdersAndVanishInput } from "@/components/ui/placeholders-and-vanish-input";
+import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
 import { useIsDark } from "@/lib/use-theme";
 
 const AGENT_LOGO_SRC = "/agent-sphere-v4.png";
@@ -41,9 +42,9 @@ How can I help you today?`;
 // Frontend display-only model options (visual selector only; never sent to backend)
 const UI_MODELS = [
   { name: "Deta Delta 5.2", locked: false },
-  { name: "Gemini Argon 4", locked: true },
+  { name: "Gemini 4 Neon", locked: true },
   { name: "Claude Opus 5.5", locked: true },
-  { name: "Gpt OSS 6.1", locked: true },
+  { name: "GPT 6 Astra", locked: true },
 ] as const;
 type UiModel = (typeof UI_MODELS)[number]["name"];
 
@@ -83,51 +84,6 @@ function BotAvatar() {
       </GlassSurface>
     </span>
   );
-}
-
-/** Minimal, safe markdown-lite renderer: paragraphs, bullet/numbered lists, **bold**, `code`. */
-function renderFormattedContent(text: string) {
-  const inline = (line: string) =>
-    line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
-      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>;
-      if (part.startsWith("`") && part.startsWith("`") && part.length > 2)
-        return (
-          <code key={i} className="chat-inline-code mono">
-            {part.slice(1, -1)}
-          </code>
-        );
-      return part;
-    });
-
-  return text
-    .trim()
-    .split(/\n{2,}/)
-    .map((block, b) => {
-      const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-      if (!lines.length) return null;
-      if (lines.every((l) => /^[-*•]\s+/.test(l)))
-        return (
-          <ul key={b} className="chat-msg__list">
-            {lines.map((l, i) => <li key={i}>{inline(l.replace(/^[-*•]\s+/, ""))}</li>)}
-          </ul>
-        );
-      if (lines.every((l) => /^\d+\.\s+/.test(l)))
-        return (
-          <ol key={b} className="chat-msg__list">
-            {lines.map((l, i) => <li key={i}>{inline(l.replace(/^\d+\.\s+/, ""))}</li>)}
-          </ol>
-        );
-      return (
-        <p key={b} className="chat-msg__p">
-          {lines.map((l, i) => (
-            <span key={i}>
-              {inline(l)}
-              {i < lines.length - 1 && <br />}
-            </span>
-          ))}
-        </p>
-      );
-    });
 }
 
 export default function ChatbotView({ onBack }: { onBack?: () => void }) {
@@ -367,7 +323,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             <BotAvatar />
             <div className="chat-bot-col">
               <div className="chat-bubble chat-bubble--bot">
-                {renderFormattedContent(GREETING)}
+                <TextGenerateEffect words={GREETING} duration={0.45} staggerDelay={0.07} />
               </div>
             </div>
           </div>
@@ -395,7 +351,7 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
                         </button>
                       </div>
                     ) : (
-                      renderFormattedContent(m.content)
+                      <TextGenerateEffect words={m.content} duration={0.38} staggerDelay={0.045} maxTotalDelay={1.6} />
                     )}
                   </div>
                   {m.thought && (

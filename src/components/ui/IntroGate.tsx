@@ -2,18 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Rocket } from "lucide-react";
 import ScrollExpand from "@/components/ScrollExpand";
-import FlyingButton from "@/components/FlyingButton";
 import LatticeLoader from "@/components/LatticeLoader";
-import OrbitSkills, { type OrbitHandle } from "@/components/ui/OrbitSkills";
 import { MultiStepLoader } from "@/components/ui/multi-step-loader";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { siteConfig } from "@/data/site-config";
 import { useIsDark } from "@/lib/use-theme";
 
-const Hyperspeed = dynamic(() => import("@/components/Hyperspeed"), {
+const Topography = dynamic(() => import("@/components/Topography"), {
   ssr: false,
 });
 
@@ -34,7 +31,7 @@ const LOADING_STATES = [
   { text: "Welcome to My Digital World." },
 ];
 
-type Phase = "intro" | "launching" | "loading" | "revealing" | "done";
+type Phase = "intro" | "loading" | "revealing" | "done";
 
 // On a manual browser reload on "/", clear portfolio_launched once at module load
 // so a hard refresh plays the intro, while client-side navigations skip it cleanly.
@@ -54,14 +51,12 @@ export default function IntroGate() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [fogVisible, setFogVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const [fibersHidden, setFibersHidden] = useState(false);
   const [loaderStep, setLoaderStep] = useState(0);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRimRef = useRef<HTMLDivElement>(null);
   const fibersWrapRef = useRef<HTMLDivElement>(null);
-  const orbitRef = useRef<OrbitHandle>(null);
   const phaseRef = useRef<Phase>("intro");
   const timersRef = useRef<number[]>([]);
 
@@ -147,24 +142,16 @@ export default function IntroGate() {
     [clearTimers, schedule, setSiteLocked]
   );
 
-  // Triggered when FlyingButton launches: let FlyingButton itself ignite and climb across the screen
-  // pouring out its built-in WebGL2 smoke/fog trail before transitioning into the full-page loader.
-  const triggerRocketLaunch = useCallback(() => {
+  // Triggered automatically once the visitor scrolls ~80% through the intro stage:
+  // smoothly blurs the page and launches the multi-step portfolio checklist loader.
+  const triggerScrollLaunch = useCallback(() => {
     if (phaseRef.current !== "intro") return;
+    phaseRef.current = "loading";
     clearTimers();
-    setPhase("launching");
-
-    // Fade in ambient fog while the button climbs through the upper half of the screen
-    schedule(() => {
-      setFogVisible(true);
-    }, 1350);
-
-    // Transition to the full-page Aceternity Multi-Step Loader once the button reaches the top
-    schedule(() => {
-      setPhase("loading");
-      setLoaderStep(0);
-    }, 2150);
-  }, [clearTimers, schedule]);
+    setFogVisible(true);
+    setPhase("loading");
+    setLoaderStep(0);
+  }, [clearTimers]);
 
   // Step-by-step progression through all 10 loading states
   useEffect(() => {
@@ -204,7 +191,6 @@ export default function IntroGate() {
 
   const handleExpandProgress = useCallback(
     (p: number, eased: number, box: { width: number; height: number; radius: number }) => {
-      orbitRef.current?.setExpansion(eased);
       if (frameRimRef.current) {
         const ix = Math.max(0, (100 - box.width) / 2);
         const iy = Math.max(0, (100 - box.height) / 2);
@@ -218,17 +204,18 @@ export default function IntroGate() {
       }
       const shouldHideFibers = p >= 0.7;
       setFibersHidden((prev) => (prev === shouldHideFibers ? prev : shouldHideFibers));
-      if (p >= 0.88 && !expanded) setExpanded(true);
-      else if (p < 0.72 && expanded) setExpanded(false);
+
+      if (p >= 0.8 && phaseRef.current === "intro") {
+        triggerScrollLaunch();
+      }
     },
-    [expanded]
+    [triggerScrollLaunch]
   );
 
   if (phase === "done") return null;
 
-  const showStage = phase === "intro" || phase === "launching";
+  const showStage = phase === "intro" || phase === "loading";
   const showFog = fogVisible || phase === "loading" || phase === "revealing";
-  const stageReady = expanded || phase === "launching";
 
   return (
     <div
@@ -241,57 +228,45 @@ export default function IntroGate() {
     >
       {showStage && (
         <ScrollExpand
-          className="intro-gate__scroller"
+          className={`intro-gate__scroller${phase === "loading" ? " is-blurring" : ""}`}
           startWidth={isMobile ? 84 : 48}
           startHeight={isMobile ? 50 : 58}
           startRadius={28}
           endRadius={0}
-          mediaZoom={1.22}
-          scrollDistance={1.1}
-          holdDistance={0.35}
+          mediaZoom={1.16}
+          scrollDistance={1.0}
+          holdDistance={0.2}
           smoothing={0.09}
-          overlayScrim={isDark ? 0.36 : 0.2}
+          overlayScrim={isDark ? 0.34 : 0.18}
           useWindowScroll={false}
           onProgress={handleExpandProgress}
           mediaNode={
             <div className="intro-gate__hyperspeed-wrap">
-              <Hyperspeed
-                theme={isDark ? "dark" : "light"}
-                curve="winding"
-                curvature={0.9}
-                speed={0.95}
-                boost={3.4}
-                fov={88}
-                boostFov={132}
-                lanes={3}
-                roadWidth={10}
-                medianWidth={2}
-                density={isMobile ? 14 : 26}
-                trailLength={1.1}
-                lightSize={0.95}
-                poles={isMobile ? 8 : 14}
-                poleHeight={1}
-                dust={isMobile ? 28 : 60}
-                glow={isDark ? 0.52 : 0.25}
-                reflections={isDark ? 0.42 : 0.2}
-                steer={0.3}
-                roadOpacity={0.14}
-                maxPixelRatio={isMobile ? 1.05 : 1.35}
-                boosting={phase === "launching" || expanded}
-                tailColors={
-                  isDark
-                    ? ["#ffffff", "#d4d4d8", "#71717a"]
-                    : ["#09090b", "#3f3f46", "#71717a"]
-                }
-                headColors={
-                  isDark
-                    ? ["#ffffff", "#e4e4e7", "#a1a1aa"]
-                    : ["#18181b", "#52525b", "#a1a1aa"]
-                }
-                poleColors={isDark ? ["#e4e4e7"] : ["#27272a"]}
-                roadColor={isDark ? "#070708" : "#ececea"}
-                lineColor={isDark ? "#222226" : "#d4d4d8"}
-                background={isDark ? "#050505" : "#f4f4f2"}
+              <Topography
+                color={isDark ? "#e4e4e7" : "#18181b"}
+                lightMode={!isDark}
+                lineCount={isMobile ? 16 : 24}
+                lineWidth={1.15}
+                majorLines
+                elevation={1.1}
+                foreground={0.22}
+                scale={isMobile ? 0.95 : 1.08}
+                detail={0.35}
+                tilt={30}
+                speed={0.28}
+                direction="forward"
+                morph={0.22}
+                glow={isDark ? 0.65 : 0.35}
+                depthOfField={0.38}
+                fog={0.35}
+                brightness={isDark ? 1.05 : 0.95}
+                opacity={1}
+                markers="plus"
+                mouseInteraction={!isMobile}
+                hoverEffect="lift"
+                clickEffect="pulse"
+                dpr={isMobile ? 1 : 1.35}
+                className="intro-gate__topography"
               />
             </div>
           }
@@ -350,9 +325,6 @@ export default function IntroGate() {
               {/* Sleek glass frame border tracking ScrollExpand */}
               <div ref={frameRimRef} className="intro-gate__frame-rim" aria-hidden="true" />
 
-              {/* 3D Orbiting Technical Skill Cards — blooms into place once background expands */}
-              <OrbitSkills ref={orbitRef} paused={false} revealed={stageReady} />
-
               {/* Top-Right Theme Toggle */}
               <div className="intro-gate__topbar">
                 <div className="intro-gate__top-actions">
@@ -376,36 +348,6 @@ export default function IntroGate() {
                     revealedClassName="enc-revealed"
                   />
                 </p>
-              </div>
-
-              {/* Full-Screen FlyingButton Stage — appears in smooth motion once background expands */}
-              <div className="intro-gate__flying-stage" data-visible={stageReady ? "true" : "false"}>
-                <FlyingButton
-                  theme={isDark ? "dark" : "light"}
-                  size={isMobile ? "medium" : "large"}
-                  altitude={1200}
-                  hoverTime={6}
-                  jets={3}
-                  thrusters
-                  trigger="click"
-                  carryCursor={false}
-                  doubleClick={false}
-                  anchor="right"
-                  inset={isMobile ? 18 : 28}
-                  smoke={1.85}
-                  turbulence={1.2}
-                  wobble={0.85}
-                  thrustColor="#8ec5ff"
-                  smokeColor={isDark ? "#eef1f6" : "#e9ebf0"}
-                  buttonColor={isDark ? "#27272a" : "#18181b"}
-                  textColor="#f5f5f5"
-                  onLaunch={() => triggerRocketLaunch()}
-                >
-                  <span className="intro-gate__rocket-label">
-                    <Rocket size={16} className="intro-gate__rocket-icon" aria-hidden="true" />
-                    <span>Launch Portfolio</span>
-                  </span>
-                </FlyingButton>
               </div>
             </div>
           }
