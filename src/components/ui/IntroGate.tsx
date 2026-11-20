@@ -189,6 +189,26 @@ export default function IntroGate() {
     };
   }, [phase, finishIntoPortfolio]);
 
+  // Forward keyboard scroll keys (ArrowDown, PageDown, Space) into the ScrollExpand container
+  useEffect(() => {
+    if (phase !== "intro") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const scroller = rootRef.current?.querySelector<HTMLElement>(".intro-gate__scroller");
+      if (!scroller) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
+        e.preventDefault();
+        const delta = e.key === "ArrowDown" ? 160 : Math.round(window.innerHeight * 0.65);
+        scroller.scrollBy({ top: delta, behavior: "smooth" });
+      } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        const delta = e.key === "ArrowUp" ? -160 : -Math.round(window.innerHeight * 0.65);
+        scroller.scrollBy({ top: delta, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [phase]);
+
   const handleExpandProgress = useCallback(
     (p: number, eased: number, box: { width: number; height: number; radius: number }) => {
       if (frameRimRef.current) {

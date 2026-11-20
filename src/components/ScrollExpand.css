@@ -7,6 +7,8 @@
 .scroll-expand--scroller {
   overflow-y: auto;
   overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
   overscroll-behavior: contain;
@@ -34,6 +36,7 @@
   inset: 0;
   clip-path: inset(21% 29% 21% 29% round 24px);
   will-change: clip-path;
+  pointer-events: none;
 }
 
 .scroll-expand__media {
