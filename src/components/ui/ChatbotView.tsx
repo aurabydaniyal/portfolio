@@ -35,7 +35,7 @@ interface SourceInfo {
   score: number;
 }
 
-const GREETING = `Hey there! 👋 I'm DETA AI, developed by Muhammad Daniyal.
+const GREETING = `Hey there! I'm DETA AI, developed by Muhammad Daniyal.
 
 How can I help you today?`;
 
@@ -381,18 +381,18 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             <div className="chat-bot-col">
               <div className="chat-bubble chat-bubble--bot">
                 <TextGenerateEffect words={GREETING} duration={0.45} staggerDelay={0.07} />
-              </div>
-              <div className="chat-msg-meta">
-                <button
-                  type="button"
-                  className={`chat-copy-btn${copiedId === "greeting" ? " is-copied" : ""}`}
-                  onClick={() => copyMessage("greeting", GREETING)}
-                  aria-label="Copy greeting message"
-                  title="Copy message"
-                >
-                  {copiedId === "greeting" ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-                  <span>{copiedId === "greeting" ? "Copied" : "Copy"}</span>
-                </button>
+                <div className="chat-bubble__footer">
+                  <button
+                    type="button"
+                    className={`chat-copy-btn${copiedId === "greeting" ? " is-copied" : ""}`}
+                    onClick={() => copyMessage("greeting", GREETING)}
+                    aria-label="Copy greeting message"
+                    title="Copy message"
+                  >
+                    {copiedId === "greeting" ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                    <span>{copiedId === "greeting" ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -400,19 +400,17 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
           {messages.map((m) =>
             m.role === "user" ? (
               <div key={m.id} className="chat-row chat-row--user">
-                <div className="chat-user-col">
-                  <div className="chat-bubble chat-bubble--user">
-                    <p className="chat-msg__p">{m.content}</p>
-                  </div>
-                  <div className="chat-msg-meta chat-msg-meta--user">
+                <div className="chat-bubble chat-bubble--user">
+                  <p className="chat-msg__p">{m.content}</p>
+                  <div className="chat-bubble__footer">
                     <button
                       type="button"
-                      className={`chat-copy-btn${copiedId === m.id ? " is-copied" : ""}`}
+                      className={`chat-copy-btn chat-copy-btn--on-user${copiedId === m.id ? " is-copied" : ""}`}
                       onClick={() => copyMessage(m.id, m.content)}
                       aria-label="Copy your message"
                       title="Copy message"
                     >
-                      {copiedId === m.id ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                      {copiedId === m.id ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
                       <span>{copiedId === m.id ? "Copied" : "Copy"}</span>
                     </button>
                   </div>
@@ -436,33 +434,33 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
                     ) : (
                       <TextGenerateEffect words={m.content} duration={0.38} staggerDelay={0.045} maxTotalDelay={1.6} />
                     )}
+                    <div className="chat-bubble__footer">
+                      <button
+                        type="button"
+                        className={`chat-copy-btn${copiedId === m.id ? " is-copied" : ""}`}
+                        onClick={() => copyMessage(m.id, m.content)}
+                        aria-label="Copy AI response"
+                        title="Copy message"
+                      >
+                        {copiedId === m.id ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                        <span>{copiedId === m.id ? "Copied" : "Copy"}</span>
+                      </button>
+                    </div>
                   </div>
-                  <div className="chat-msg-meta">
-                    <button
-                      type="button"
-                      className={`chat-copy-btn${copiedId === m.id ? " is-copied" : ""}`}
-                      onClick={() => copyMessage(m.id, m.content)}
-                      aria-label="Copy AI response"
-                      title="Copy message"
-                    >
-                      {copiedId === m.id ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-                      <span>{copiedId === m.id ? "Copied" : "Copy"}</span>
-                    </button>
-                    {m.thought && (
-                      <ThoughtLine
-                        className="chat-thought"
-                        working={false}
-                        steps={m.thought.steps}
-                        elapsed={m.thought.elapsed}
-                        doneLabel="Thought for"
-                        showTimer
-                        glyph="sparkle"
-                        color="var(--text-2)"
-                        glyphColor="var(--text)"
-                        fontSize={13}
-                      />
-                    )}
-                  </div>
+                  {m.thought && (
+                    <ThoughtLine
+                      className="chat-thought"
+                      working={false}
+                      steps={m.thought.steps}
+                      elapsed={m.thought.elapsed}
+                      doneLabel="Thought for"
+                      showTimer
+                      glyph="sparkle"
+                      color="var(--text-2)"
+                      glyphColor="var(--text)"
+                      fontSize={13}
+                    />
+                  )}
                 </div>
               </div>
             ),

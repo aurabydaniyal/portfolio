@@ -5,6 +5,9 @@ import { Check, Download } from "lucide-react";
 import HoldButton from "@/components/HoldButton";
 import { siteConfig } from "@/data/site-config";
 
+const IDLE_LETTERS = ["A", "s", "k", "\u00A0", "A", "I"];
+const ACTIVE_LETTERS = ["O", "p", "e", "n", "i", "n", "g"];
+
 export default function HeroActions() {
   const downloadRef = useRef<HTMLAnchorElement>(null);
   const resumeHref = siteConfig.resumeUrl || "/Muhammad-Daniyal-Resume.pdf";
@@ -29,21 +32,43 @@ export default function HeroActions() {
       </div>
 
       <div className="cta-row hero-cta-row hero-cta-row--secondary">
-        <button
-          type="button"
-          className="liquid-ask-btn"
-          onClick={handleAskAi}
-          aria-label="Ask DETA AI"
-        >
-          <span className="liquid-ask-btn__bg">
-            <span>Ask AI</span>
-          </span>
-          <span className="liquid-ask-btn__drops" aria-hidden="true">
-            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--1" />
-            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--2" />
-            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--3" />
-          </span>
-        </button>
+        <div className="ask-ai-gen-wrap">
+          <button
+            type="button"
+            className="ask-ai-gen"
+            onClick={handleAskAi}
+            aria-label="Ask DETA AI"
+          >
+            <svg
+              className="ask-ai-gen__svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z"
+              />
+            </svg>
+            <span className="ask-ai-gen__txt-wrapper">
+              <span className="ask-ai-gen__txt ask-ai-gen__txt--1">
+                {IDLE_LETTERS.map((ch, i) => (
+                  <span key={i} className="ask-ai-gen__letter">
+                    {ch}
+                  </span>
+                ))}
+              </span>
+              <span className="ask-ai-gen__txt ask-ai-gen__txt--2" aria-hidden="true">
+                {ACTIVE_LETTERS.map((ch, i) => (
+                  <span key={i} className="ask-ai-gen__letter">
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </button>
+        </div>
 
         <HoldButton
           size="md"
@@ -63,20 +88,6 @@ export default function HeroActions() {
         >
           Hold To Download Resume
         </HoldButton>
-
-        <svg width="0" height="0" className="liquid-filter-svg" aria-hidden="true">
-          <defs>
-            <filter id="ask-ai-liquid">
-              <feGaussianBlur result="blur" stdDeviation={10} in="SourceGraphic" />
-              <feColorMatrix
-                result="liquid"
-                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-                mode="matrix"
-                in="blur"
-              />
-            </filter>
-          </defs>
-        </svg>
 
         <a
           ref={downloadRef}
