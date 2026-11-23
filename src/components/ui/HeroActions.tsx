@@ -29,6 +29,22 @@ export default function HeroActions() {
       </div>
 
       <div className="cta-row hero-cta-row hero-cta-row--secondary">
+        <button
+          type="button"
+          className="liquid-ask-btn"
+          onClick={handleAskAi}
+          aria-label="Ask DETA AI"
+        >
+          <span className="liquid-ask-btn__bg">
+            <span>Ask AI</span>
+          </span>
+          <span className="liquid-ask-btn__drops" aria-hidden="true">
+            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--1" />
+            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--2" />
+            <span className="liquid-ask-btn__drop liquid-ask-btn__drop--3" />
+          </span>
+        </button>
+
         <HoldButton
           size="md"
           radius={999}
@@ -48,20 +64,19 @@ export default function HeroActions() {
           Hold To Download Resume
         </HoldButton>
 
-        <button
-          type="button"
-          className="pearl-btn"
-          onClick={handleAskAi}
-          aria-label="Ask DETA AI"
-        >
-          <span className="pearl-btn__wrap">
-            <span className="pearl-btn__label">
-              <span className="pearl-btn__spark pearl-btn__spark--idle" aria-hidden="true">✧</span>
-              <span className="pearl-btn__spark pearl-btn__spark--hover" aria-hidden="true">✦</span>
-              <span>Ask AI</span>
-            </span>
-          </span>
-        </button>
+        <svg width="0" height="0" className="liquid-filter-svg" aria-hidden="true">
+          <defs>
+            <filter id="ask-ai-liquid">
+              <feGaussianBlur result="blur" stdDeviation={8} in="SourceGraphic" />
+              <feColorMatrix
+                result="liquid"
+                values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+                mode="matrix"
+                in="blur"
+              />
+            </filter>
+          </defs>
+        </svg>
 
         <a
           ref={downloadRef}

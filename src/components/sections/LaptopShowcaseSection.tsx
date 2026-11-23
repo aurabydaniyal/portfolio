@@ -33,8 +33,8 @@ export default function LaptopShowcaseSection() {
   // Hinged lid: Closed (-88.5deg) -> Open (0deg) on first scroll -> Hold -> Closed (-88.5deg) on second scroll
   const lidRotateX = useTransform(
     smoothProgress,
-    [0.26, 0.46, 0.57, 0.70],
-    ["-88.5deg", "0deg", "0deg", "-88.5deg"],
+    [0.24, 0.44, 0.58, 0.71],
+    [-88.5, 0, 0, -88.5],
   );
 
   const glowOpacity = useTransform(
@@ -73,7 +73,7 @@ export default function LaptopShowcaseSection() {
                 className="mac-screen"
                 style={{
                   transformPerspective: 1900,
-                  rotateX: shouldReduceMotion ? "0deg" : lidRotateX,
+                  rotateX: shouldReduceMotion ? 0 : lidRotateX,
                 }}
               >
                 <div className="mac-header" aria-hidden="true">
