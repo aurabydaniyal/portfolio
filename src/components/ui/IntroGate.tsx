@@ -385,7 +385,6 @@ export default function IntroGate() {
           {phase === "loading" && (
             <>
               <div className="intro-loader-count" aria-hidden="true">
-                <span className="intro-loader-count__eyebrow mono">System Initialization</span>
                 <div className="intro-loader-count__num">
                   <CountUp
                     from={0}
