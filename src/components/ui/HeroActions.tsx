@@ -67,7 +67,7 @@ export default function HeroActions() {
         <svg width="0" height="0" className="liquid-filter-svg" aria-hidden="true">
           <defs>
             <filter id="ask-ai-liquid">
-              <feGaussianBlur result="blur" stdDeviation={8} in="SourceGraphic" />
+              <feGaussianBlur result="blur" stdDeviation={10} in="SourceGraphic" />
               <feColorMatrix
                 result="liquid"
                 values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
