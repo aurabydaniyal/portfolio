@@ -32,7 +32,7 @@ const LOADING_STATES = [
   { text: "Welcome to My Digital World." },
 ];
 
-type Phase = "video" | "video-blur" | "intro" | "loading" | "revealing" | "done";
+type Phase = "intro" | "loading" | "revealing" | "done";
 
 // On a manual browser reload on "/", clear portfolio_launched once at module load
 // so a hard refresh plays the intro, while client-side navigations skip it cleanly.
@@ -49,7 +49,7 @@ if (typeof window !== "undefined") {
 
 export default function IntroGate() {
   const isDark = useIsDark();
-  const [phase, setPhase] = useState<Phase>("video");
+  const [phase, setPhase] = useState<Phase>("intro");
   const [fogVisible, setFogVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [fibersHidden, setFibersHidden] = useState(false);
@@ -58,8 +58,7 @@ export default function IntroGate() {
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRimRef = useRef<HTMLDivElement>(null);
   const fibersWrapRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const phaseRef = useRef<Phase>("video");
+  const phaseRef = useRef<Phase>("intro");
   const timersRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -118,47 +117,6 @@ export default function IntroGate() {
       setSiteLocked(false);
     };
   }, [clearTimers, setSiteLocked]);
-
-  const finishVideo = useCallback(
-    (immediate = false) => {
-      if (phaseRef.current !== "video") return;
-      if (immediate) {
-        phaseRef.current = "intro";
-        setPhase("intro");
-        return;
-      }
-      phaseRef.current = "video-blur";
-      setPhase("video-blur");
-      schedule(() => {
-        if (phaseRef.current !== "video-blur") return;
-        phaseRef.current = "intro";
-        setPhase("intro");
-      }, 580);
-    },
-    [schedule]
-  );
-
-  useEffect(() => {
-    if (phase !== "video") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const raf = window.requestAnimationFrame(() => finishVideo(true));
-      return () => window.cancelAnimationFrame(raf);
-    }
-
-    const video = videoRef.current;
-    if (video) {
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => finishVideo(true));
-      }
-    }
-
-    const fallbackId = window.setTimeout(() => finishVideo(false), 5400);
-    return () => window.clearTimeout(fallbackId);
-  }, [phase, finishVideo]);
 
   const finishIntoPortfolio = useCallback(
     (immediate = false) => {
@@ -277,8 +235,7 @@ export default function IntroGate() {
 
   if (phase === "done") return null;
 
-  const showVideo = phase === "video" || phase === "video-blur";
-  const showStage = phase === "video-blur" || phase === "intro" || phase === "loading";
+  const showStage = phase === "intro" || phase === "loading";
   const showFog = fogVisible || phase === "loading" || phase === "revealing";
 
   return (
@@ -419,32 +376,6 @@ export default function IntroGate() {
       )}
 
       {/* Full-Screen Fog Environment & Full-Page Aceternity Multi-Step Loader */}
-      {showVideo && (
-        <div
-          className={`intro-video-stage${phase === "video-blur" ? " is-blurring" : ""}`}
-          aria-hidden="true"
-        >
-          <div className="intro-video-stage__smoke" />
-          <div className="intro-video-stage__stars intro-video-stage__stars--far" />
-          <div className="intro-video-stage__stars intro-video-stage__stars--near" />
-          <div className="intro-video-frame">
-            <video
-              ref={videoRef}
-              className="intro-video-el"
-              src="/launcher-intro.mp4"
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              onEnded={() => finishVideo(false)}
-              onError={() => finishVideo(true)}
-            />
-          </div>
-          <div className="intro-video-stage__vignette" />
-        </div>
-      )}
-
       {showFog && (
         <div className="intro-fog" data-fog-phase={phase}>
           <div className="intro-fog__layer intro-fog__layer--1" aria-hidden="true" />
