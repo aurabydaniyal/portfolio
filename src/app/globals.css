@@ -1191,6 +1191,36 @@ img, svg, canvas, video { max-width: 100%; }
   pointer-events: none;
 }
 
+.intro-loader-count {
+  position: fixed;
+  top: clamp(44px, 12vh, 118px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  text-align: center;
+  animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-loader-count__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.intro-loader-count__num {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+  font-size: clamp(44px, 8vw, 68px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  text-shadow: 0 8px 30px var(--glow-lg);
+}
+
 @keyframes fogEnter {
   from { opacity: 0; backdrop-filter: blur(0px); }
   to { opacity: 1; backdrop-filter: blur(24px); }

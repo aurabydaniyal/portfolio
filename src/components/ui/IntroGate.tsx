@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ScrollExpand from "@/components/ScrollExpand";
 import LatticeLoader from "@/components/LatticeLoader";
+import CountUp from "@/components/CountUp";
 import { MultiStepLoader } from "@/components/ui/multi-step-loader";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
@@ -382,12 +383,28 @@ export default function IntroGate() {
           <div className="intro-fog__layer intro-fog__layer--3" aria-hidden="true" />
 
           {phase === "loading" && (
-            <MultiStepLoader
-              loadingStates={LOADING_STATES}
-              loading
-              value={loaderStep}
-              loop={false}
-            />
+            <>
+              <div className="intro-loader-count" aria-hidden="true">
+                <span className="intro-loader-count__eyebrow mono">System Initialization</span>
+                <div className="intro-loader-count__num">
+                  <CountUp
+                    from={0}
+                    to={100}
+                    suffix="%"
+                    duration={2.85}
+                    trigger="load"
+                    easing="easeOut"
+                    mode="count"
+                  />
+                </div>
+              </div>
+              <MultiStepLoader
+                loadingStates={LOADING_STATES}
+                loading
+                value={loaderStep}
+                loop={false}
+              />
+            </>
           )}
         </div>
       )}
