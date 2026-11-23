@@ -37,18 +37,6 @@ export default function LaptopShowcaseSection() {
     ["-88.5deg", "0deg", "0deg", "-88.5deg"],
   );
 
-  // Screen greeting reveals as lid opens and fades before lid closes
-  const screenTextOpacity = useTransform(
-    smoothProgress,
-    [0.39, 0.48, 0.56, 0.63],
-    [0, 1, 1, 0],
-  );
-  const screenTextY = useTransform(
-    smoothProgress,
-    [0.39, 0.48, 0.56, 0.63],
-    [12, 0, 0, -10],
-  );
-
   const glowOpacity = useTransform(
     smoothProgress,
     [0.22, 0.46, 0.58, 0.75],
@@ -92,14 +80,7 @@ export default function LaptopShowcaseSection() {
                   <span className="mac-camera" />
                 </div>
 
-                <motion.div
-                  className="mac-screen-content"
-                  style={
-                    shouldReduceMotion
-                      ? { opacity: 1, y: 0 }
-                      : { opacity: screenTextOpacity, y: screenTextY }
-                  }
-                >
+                <div className="mac-screen-content">
                   <span className="mac-eyebrow mono">
                     AI ENGINEER · LLMs · COMPUTER VISION
                   </span>
@@ -107,7 +88,7 @@ export default function LaptopShowcaseSection() {
                   <p className="mac-text-sub">
                     The AI Engineer building useful, grounded intelligent systems.
                   </p>
-                </motion.div>
+                </div>
               </motion.div>
 
               <div className="mac-keyboard" aria-hidden="true" />

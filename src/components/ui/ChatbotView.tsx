@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, AlertCircle, Check, ChevronDown, Lock } from "lucide-react";
+import { ArrowLeft, AlertCircle, Check, ChevronDown, Copy, Lock } from "lucide-react";
 import ThoughtLine from "@/components/ThoughtLine";
 import GlassSurface from "@/components/GlassSurface";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
@@ -96,12 +96,55 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
   const [liveSteps, setLiveSteps] = useState<string[]>([]);
   const [selectedModel, setSelectedModel] = useState<UiModel>("Deta Delta 5.2");
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const pageRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const modelMenuRef = useRef<HTMLDivElement>(null);
   const modelTriggerRef = useRef<HTMLButtonElement>(null);
+  const copyTimerRef = useRef<number>(0);
   const busyRef = useRef(false);
+
+  useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
+
+  const copyMessage = useCallback(async (id: string, text: string) => {
+    let copied = false;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch {
+      // fall through to textarea copy fallback
+    }
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
+      window.clearTimeout(copyTimerRef.current);
+      setCopiedId(id);
+      copyTimerRef.current = window.setTimeout(() => setCopiedId(null), 1800);
+    }
+  }, []);
+
+  const clearChat = useCallback(() => {
+    busyRef.current = false;
+    setIsLoading(false);
+    setLiveSteps([]);
+    setMessages([]);
+    setCopiedId(null);
+  }, []);
 
   useEffect(() => {
     if (!modelMenuOpen) return;
@@ -313,7 +356,21 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
             </span>
             <h1 className="chat-header__title">DETA AI</h1>
           </div>
-          <AnimatedThemeToggler className="theme-toggle" aria-label="Toggle light / dark theme" duration={550} />
+          <div className="chat-header__actions">
+            <button
+              type="button"
+              className="chat-delete-btn"
+              onClick={clearChat}
+              disabled={messages.length === 0 && !isLoading}
+              aria-label="Clear chat messages"
+              title="Clear chat"
+            >
+              <svg viewBox="0 0 448 512" className="chat-delete-btn__icon" aria-hidden="true">
+                <path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z" />
+              </svg>
+            </button>
+            <AnimatedThemeToggler className="theme-toggle" aria-label="Toggle light / dark theme" duration={550} />
+          </div>
         </div>
       </header>
 
@@ -325,14 +382,40 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
               <div className="chat-bubble chat-bubble--bot">
                 <TextGenerateEffect words={GREETING} duration={0.45} staggerDelay={0.07} />
               </div>
+              <div className="chat-msg-meta">
+                <button
+                  type="button"
+                  className={`chat-copy-btn${copiedId === "greeting" ? " is-copied" : ""}`}
+                  onClick={() => copyMessage("greeting", GREETING)}
+                  aria-label="Copy greeting message"
+                  title="Copy message"
+                >
+                  {copiedId === "greeting" ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                  <span>{copiedId === "greeting" ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
             </div>
           </div>
 
           {messages.map((m) =>
             m.role === "user" ? (
               <div key={m.id} className="chat-row chat-row--user">
-                <div className="chat-bubble chat-bubble--user">
-                  <p className="chat-msg__p">{m.content}</p>
+                <div className="chat-user-col">
+                  <div className="chat-bubble chat-bubble--user">
+                    <p className="chat-msg__p">{m.content}</p>
+                  </div>
+                  <div className="chat-msg-meta chat-msg-meta--user">
+                    <button
+                      type="button"
+                      className={`chat-copy-btn${copiedId === m.id ? " is-copied" : ""}`}
+                      onClick={() => copyMessage(m.id, m.content)}
+                      aria-label="Copy your message"
+                      title="Copy message"
+                    >
+                      {copiedId === m.id ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                      <span>{copiedId === m.id ? "Copied" : "Copy"}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             ) : (
@@ -354,20 +437,32 @@ export default function ChatbotView({ onBack }: { onBack?: () => void }) {
                       <TextGenerateEffect words={m.content} duration={0.38} staggerDelay={0.045} maxTotalDelay={1.6} />
                     )}
                   </div>
-                  {m.thought && (
-                    <ThoughtLine
-                      className="chat-thought"
-                      working={false}
-                      steps={m.thought.steps}
-                      elapsed={m.thought.elapsed}
-                      doneLabel="Thought for"
-                      showTimer
-                      glyph="sparkle"
-                      color="var(--text-2)"
-                      glyphColor="var(--text)"
-                      fontSize={13}
-                    />
-                  )}
+                  <div className="chat-msg-meta">
+                    <button
+                      type="button"
+                      className={`chat-copy-btn${copiedId === m.id ? " is-copied" : ""}`}
+                      onClick={() => copyMessage(m.id, m.content)}
+                      aria-label="Copy AI response"
+                      title="Copy message"
+                    >
+                      {copiedId === m.id ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+                      <span>{copiedId === m.id ? "Copied" : "Copy"}</span>
+                    </button>
+                    {m.thought && (
+                      <ThoughtLine
+                        className="chat-thought"
+                        working={false}
+                        steps={m.thought.steps}
+                        elapsed={m.thought.elapsed}
+                        doneLabel="Thought for"
+                        showTimer
+                        glyph="sparkle"
+                        color="var(--text-2)"
+                        glyphColor="var(--text)"
+                        fontSize={13}
+                      />
+                    )}
+                  </div>
                 </div>
               </div>
             ),

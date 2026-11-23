@@ -113,6 +113,13 @@ export default function FloatingChatbot() {
     timersRef.current.push(fogTimer, openTimer);
   }, [chatOpen, launching]);
 
+  // Allow hero "Ask AI" CTA to trigger the exact same rocket launch into DETA AI
+  useEffect(() => {
+    const onOpenChat = () => handleLaunchClick();
+    window.addEventListener("portfolio-open-chat", onOpenChat);
+    return () => window.removeEventListener("portfolio-open-chat", onOpenChat);
+  }, [handleLaunchClick]);
+
   // Trigger the WebGL FlyingButton craft launch as soon as the portal mounts
   useEffect(() => {
     if (!launching) return;

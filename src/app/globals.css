@@ -3545,3 +3545,291 @@ html:not(.dark) .mac-text-sub {
   .laptop-stage { height: auto; padding: 64px 0; }
   .laptop-sticky { position: static; height: auto; }
 }
+
+/* ---------- Hero 4-Button Stack + Hold Resume + Pearl Ask AI ---------- */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0 32px;
+}
+.hero-cta-row {
+  margin: 0;
+  align-items: center;
+}
+.hero-cta-row--secondary {
+  gap: 12px;
+}
+.hero-hold-resume.hold-button {
+  min-height: 46px;
+  height: 46px;
+  padding: 0 20px;
+  font-size: 14.5px;
+  font-weight: 550;
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--hi), 0 8px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+.pearl-btn {
+  --pearl-radius: 100px;
+  outline: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: var(--pearl-radius);
+  background-color: #080808;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow:
+    inset 0 0.25rem 0.7rem rgba(255, 255, 255, 0.28),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.7),
+    inset 0 -0.35rem 0.7rem rgba(255, 255, 255, 0.42),
+    0 14px 28px -12px rgba(0, 0, 0, 0.68);
+}
+html:not(.dark) .pearl-btn {
+  background-color: #111114;
+  border-color: rgba(0, 0, 0, 0.22);
+  box-shadow:
+    inset 0 0.22rem 0.6rem rgba(255, 255, 255, 0.24),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.7),
+    inset 0 -0.32rem 0.65rem rgba(255, 255, 255, 0.35),
+    0 12px 24px -12px rgba(0, 0, 0, 0.38);
+}
+.pearl-btn__wrap {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.88);
+  height: 100%;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  position: relative;
+  overflow: hidden;
+}
+.pearl-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.2s ease, color 0.2s ease;
+  transform: translateY(1%);
+  mask-image: linear-gradient(to bottom, white 58%, rgba(255, 255, 255, 0.72));
+}
+.pearl-btn__spark--hover { display: none; }
+.pearl-btn:hover .pearl-btn__spark--idle { display: none; }
+.pearl-btn:hover .pearl-btn__spark--hover { display: inline-block; }
+.pearl-btn__wrap::before,
+.pearl-btn__wrap::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.pearl-btn__wrap::before {
+  left: -15%;
+  right: -15%;
+  bottom: 26%;
+  top: -100%;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.13);
+}
+.pearl-btn__wrap::after {
+  left: 8%;
+  right: 8%;
+  top: 10%;
+  bottom: 42%;
+  border-radius: 20px 20px 0 0;
+  box-shadow: inset 0 8px 8px -8px rgba(255, 255, 255, 0.85);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+.pearl-btn:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.45),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.7),
+    inset 0 -0.35rem 0.8rem rgba(255, 255, 255, 0.68),
+    0 18px 34px -12px rgba(255, 255, 255, 0.22),
+    0 14px 28px -10px rgba(0, 0, 0, 0.75);
+}
+.pearl-btn:hover .pearl-btn__wrap::before { transform: translateY(-6%); }
+.pearl-btn:hover .pearl-btn__wrap::after { opacity: 0.45; transform: translateY(6%); }
+.pearl-btn:hover .pearl-btn__label { transform: translateY(-4%); color: #ffffff; }
+.pearl-btn:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow:
+    inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.5),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.85),
+    inset 0 -0.35rem 0.75rem rgba(255, 255, 255, 0.4);
+}
+.pearl-btn:focus-visible {
+  outline: 2px solid var(--border-2);
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .hero-cta-row--secondary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+  }
+  .hero-hold-resume.hold-button {
+    width: 100%;
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+  .pearl-btn__wrap {
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+}
+
+/* ---------- Chatbot Header Clear/Delete Pill & Per-Message Copy Buttons ---------- */
+.chat-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.chat-delete-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background-color: var(--fill);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.2s ease;
+  overflow: hidden;
+  position: relative;
+}
+.chat-delete-btn__icon {
+  width: 13px;
+  transition: width 0.3s ease, transform 0.3s ease;
+}
+.chat-delete-btn__icon path {
+  fill: var(--text);
+  transition: fill 0.25s ease;
+}
+.chat-delete-btn::before {
+  position: absolute;
+  top: -20px;
+  content: "Delete";
+  color: #ffffff;
+  font-size: 2px;
+  opacity: 0;
+  transition: font-size 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.chat-delete-btn:hover:not(:disabled),
+.chat-delete-btn:focus-visible:not(:disabled) {
+  outline: none;
+  width: 112px;
+  border-radius: 999px;
+  background-color: rgb(255, 69, 69);
+  border-color: rgb(255, 69, 69);
+}
+.chat-delete-btn:hover:not(:disabled) .chat-delete-btn__icon,
+.chat-delete-btn:focus-visible:not(:disabled) .chat-delete-btn__icon {
+  width: 24px;
+  transform: translateY(55%);
+}
+.chat-delete-btn:hover:not(:disabled) .chat-delete-btn__icon path,
+.chat-delete-btn:focus-visible:not(:disabled) .chat-delete-btn__icon path {
+  fill: #ffffff;
+}
+.chat-delete-btn:hover:not(:disabled)::before,
+.chat-delete-btn:focus-visible:not(:disabled)::before {
+  font-size: 12.5px;
+  opacity: 1;
+  transform: translateY(25px);
+}
+.chat-delete-btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+@media (max-width: 480px) {
+  .chat-delete-btn:hover:not(:disabled),
+  .chat-delete-btn:focus-visible:not(:disabled) {
+    width: 96px;
+  }
+}
+
+.chat-user-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  min-width: 0;
+  max-width: min(640px, 82%);
+}
+.chat-user-col .chat-bubble--user {
+  max-width: 100%;
+}
+.chat-msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-left: 2px;
+}
+.chat-msg-meta--user {
+  justify-content: flex-end;
+  padding-left: 0;
+  padding-right: 2px;
+}
+.chat-msg-meta .chat-thought {
+  width: auto;
+  padding-left: 0;
+}
+.chat-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-2);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.chat-copy-btn:hover {
+  color: var(--text);
+  border-color: var(--border-2);
+  background: var(--fill-2);
+}
+.chat-copy-btn:active { transform: scale(0.95); }
+.chat-copy-btn.is-copied {
+  color: var(--text);
+  border-color: var(--border-2);
+  background: var(--fill-2);
+}

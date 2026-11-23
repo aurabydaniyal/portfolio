@@ -1,5 +1,6 @@
 import { siteConfig } from "@/data/site-config";
 import HeroContactCard from "@/components/ui/HeroContactCard";
+import HeroActions from "@/components/ui/HeroActions";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { PinContainer } from "@/components/ui/3d-pin";
 
@@ -26,10 +27,7 @@ export default function HeroSection() {
             I build AI-powered applications combining LLMs, RAG, computer vision and modern web development — from
             Python APIs to interfaces people can actually use.
           </p>
-          <div className="cta-row hero-enter" style={{ ["--i" as string]: 4 }}>
-            <a href="#work" className="btn btn-primary">Explore Projects →</a>
-            <a href="#contact" className="btn">Get in Touch</a>
-          </div>
+          <HeroActions />
           <ul className="chips hero-enter" style={{ listStyle: "none", padding: 0, margin: 0, ["--i" as string]: 5 }}>
             {["AI APPLICATIONS", "COMPUTER VISION", "LLM + RAG", "FULL-STACK DEVELOPMENT"].map((c) => (
               <li key={c} className="chip">{c}</li>
