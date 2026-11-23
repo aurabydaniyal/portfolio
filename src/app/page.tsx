@@ -7,6 +7,7 @@ import OverviewSection from "@/components/sections/OverviewSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ThoughtLineSection from "@/components/sections/ThoughtLineSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
+import LaptopShowcaseSection from "@/components/sections/LaptopShowcaseSection";
 import EngineeringSection from "@/components/sections/EngineeringSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import InviteSection from "@/components/sections/InviteSection";
@@ -39,6 +40,7 @@ export default function Home() {
           <SkillsSection />
           <ThoughtLineSection />
           <ProjectsSection />
+          <LaptopShowcaseSection />
           <EngineeringSection />
           <ExperienceSection />
           <InviteSection />
