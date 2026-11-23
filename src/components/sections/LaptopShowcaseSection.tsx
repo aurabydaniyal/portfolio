@@ -13,52 +13,46 @@ export default function LaptopShowcaseSection() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 130,
-    damping: 26,
-    mass: 0.25,
+    stiffness: 180,
+    damping: 28,
+    mass: 0.2,
   });
 
-  // Small -> Large -> Hold -> Shrink & Hide before next section
+  // Beat 1 (enter + open): 0.08 -> 0.48 | Hold: 0.48 -> 0.58 | Beat 2 (close + shrink + exit): 0.58 -> 0.78
   const unitScale = useTransform(
     smoothProgress,
-    [0.06, 0.34, 0.60, 0.86],
-    [0.44, 1.02, 1.06, 0.54],
-  );
-  const unitY = useTransform(
-    smoothProgress,
-    [0.06, 0.32, 0.64, 0.88],
-    [48, 0, 0, -40],
+    [0.08, 0.31, 0.48, 0.58, 0.78],
+    [0.54, 0.88, 1.04, 1.04, 0.52],
   );
   const unitOpacity = useTransform(
     smoothProgress,
-    [0.05, 0.16, 0.70, 0.85],
+    [0.08, 0.20, 0.66, 0.78],
     [0, 1, 1, 0],
   );
 
-  // MacBook lid hinges smoothly: Shut (-88.5deg) -> Open (0deg) -> Hold -> Shut (-88.5deg)
+  // Hinged lid: Closed (-88.5deg) -> Open (0deg) on first scroll -> Hold -> Closed (-88.5deg) on second scroll
   const lidRotateX = useTransform(
     smoothProgress,
-    [0.10, 0.36, 0.58, 0.78],
+    [0.26, 0.46, 0.57, 0.70],
     ["-88.5deg", "0deg", "0deg", "-88.5deg"],
   );
 
-  // Screen text fades cleanly once lid opens and dims before lid shuts
+  // Screen greeting reveals as lid opens and fades before lid closes
   const screenTextOpacity = useTransform(
     smoothProgress,
-    [0.24, 0.36, 0.56, 0.67],
+    [0.39, 0.48, 0.56, 0.63],
     [0, 1, 1, 0],
   );
   const screenTextY = useTransform(
     smoothProgress,
-    [0.24, 0.36, 0.56, 0.67],
-    [14, 0, 0, -10],
+    [0.39, 0.48, 0.56, 0.63],
+    [12, 0, 0, -10],
   );
 
-  // Keyboard base shadows appear softly when the unit arrives
   const glowOpacity = useTransform(
     smoothProgress,
-    [0.14, 0.36, 0.58, 0.82],
-    [0, 0.9, 1, 0],
+    [0.22, 0.46, 0.58, 0.75],
+    [0, 0.95, 0.95, 0],
   );
 
   return (
@@ -78,11 +72,10 @@ export default function LaptopShowcaseSection() {
           className="laptop-motion"
           style={
             shouldReduceMotion
-              ? { opacity: 1, scale: 1, y: 0 }
+              ? { opacity: 1, scale: 1 }
               : {
                   opacity: unitOpacity,
                   scale: unitScale,
-                  y: unitY,
                 }
           }
         >

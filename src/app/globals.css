@@ -3314,26 +3314,31 @@ html:not(.dark) .fw-cube__face {
 /* ---------- Scroll-Driven Monochrome MacBook Showcase (after Projects) ---------- */
 .laptop-stage {
   position: relative;
-  height: 195vh;
+  height: 205vh;
   padding: 0;
   overflow: visible;
 }
-@media (max-width: 700px) {
+@media (min-width: 720px) {
   .laptop-stage {
-    height: 165vh;
+    height: 220vh;
   }
 }
 .laptop-sticky {
   position: sticky;
   top: 0;
+  width: 100%;
   height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   pointer-events: none;
 }
 .laptop-glow {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: min(680px, 92vw);
   height: min(420px, 56vh);
   border-radius: 50%;
@@ -3343,29 +3348,41 @@ html:not(.dark) .fw-cube__face {
 }
 .laptop-motion {
   position: relative;
-  display: grid;
-  place-items: center;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   will-change: transform, opacity;
 }
 .mac-scaler {
-  transform: scale(0.95);
-  transform-origin: center center;
+  --lap-scale: 0.48;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-@media (max-width: 760px) {
-  .mac-scaler { transform: scale(0.72); }
+@media (min-width: 400px) {
+  .mac-scaler { --lap-scale: 0.56; }
 }
-@media (max-width: 560px) {
-  .mac-scaler { transform: scale(0.54); }
+@media (min-width: 540px) {
+  .mac-scaler { --lap-scale: 0.72; }
 }
-@media (max-width: 400px) {
-  .mac-scaler { transform: scale(0.46); }
+@media (min-width: 720px) {
+  .mac-scaler { --lap-scale: 0.88; }
+}
+@media (min-width: 960px) {
+  .mac-scaler { --lap-scale: 1; }
 }
 
 .mac-laptop {
+  width: 620px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   perspective: 1900px;
+  transform: scale(var(--lap-scale));
+  transform-origin: center center;
 }
 .mac-screen {
   border-radius: 20px;
