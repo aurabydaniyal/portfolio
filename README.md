@@ -22,14 +22,16 @@ Designed to showcase AI engineering, Retrieval-Augmented Generation (RAG), compu
 ## ✨ Key Features
 
 ### 1. Portfolio UI & Interactive Experience
-- **Cinematic Intro Gate:** Interactive 3D `Hyperspeed` shader highway, scroll-expanding viewport (`ScrollExpand`), orbiting technology pills (`OrbitSkills`), WebGL rocket launch (`FlyingButton`) with volumetric fog, and `MultiStepLoader`.
+- **Cinematic Intro Gate:** Interactive `Hyperspeed` shader highway, scroll-expanding viewport (`ScrollExpand`), orbiting technology pills (`OrbitSkills`), `MultiStepLoader` paired with synchronized `CountUp` progress (`0`–`100`), and smooth Lenis momentum scrolling (`SmoothScroll`).
+- **3D Monochrome Skills Marquee & Tech Loop:** Four tilted 3D vertical columns showcasing 26 monochrome engineering/AI logos above About, plus a clean bottom `LogoLoop` marquee before the footer.
+- **Expandable Certifications Showcase:** Numbered vertical credential cards (`1`–`6`) for **Google Cloud** (*Introduction to Generative AI*), **Anthropic** (*Claude 101*, *Introduction to Agent Skills*, *Model Context Protocol*, *AI Fluency*), and **Sololearn** (*Introduction to SQL*), opening into responsive mobile-friendly preview modals.
 - **iOS Liquid Glass System:** Consistent translucent glassmorphism across cards, navigation, buttons, and chat surfaces with light/dark theme support.
 - **Full-Read ScrollStack Cards:** Project and Engineering cards smoothly pin and stack on scroll (`ScrollStack`) only after the full height of taller cards has been read, adapting automatically to single-column mobile screens.
 - **Featured Projects Showcase:** Includes **SightSpoke** (AI-Powered Psychological Survey Platform with FLUX.1-schnell & Groq Llama 3.3 70B), **Vision Lens**, **Resumind AI**, **Offline Multi-PDF RAG Chatbot**, **AI Sign Language Reader**, **InfinitySign — Neon Hand VFX**, and **CA Management & Audit System**.
-- **Mobile-First Polish:** Seamless bottom-edge viewport feathering (`GradualBlur`) and native-style mobile virtual keyboard handling (`window.visualViewport` sync) that keeps the chatbot header and input bar locked cleanly above the mobile keyboard.
+- **Mobile-First Polish:** Seamless bottom-edge viewport feathering (`GradualBlur`) and native-style mobile virtual keyboard handling (`window.visualViewport` sync) that keeps the **DETA AI** header and input bar locked cleanly above the mobile keyboard.
 - **SEO & Structured Data:** Complete Open Graph, Twitter Card, `robots.txt`, `sitemap.xml`, and Schema.org `Person` + `WebSite` JSON-LD metadata.
 
-### 2. "Daniyal's Bot" — Qdrant-Powered RAG Chatbot
+### 2. "DETA AI" — Qdrant-Powered RAG Chatbot
 - **Floating Launcher & WebGL Transition:** Bottom-right floating bot launcher with WebGL smoke trail transition into a full-screen Gemini-inspired chat interface (`AeroShards` background + `ThoughtLine` reasoning animation).
 - **Instant In-Place Navigation:** Opening and closing the chatbot preserves the exact scroll position and state of the main portfolio without re-rendering or re-running the landing intro.
 - **True RAG Architecture:** Instead of hardcoding a massive profile inside the system prompt, the chatbot uses a short behavioral system prompt and dynamically retrieves the **top 3 most relevant knowledge chunks** from **Qdrant Cloud** on every user message.
@@ -76,7 +78,7 @@ All portfolio facts used by the chatbot live in `public/knowledge/*.md` as the s
 | `public/knowledge/projects.md` | Complete details, features, tech stacks, repositories, and honest status labels (`Built`, `In-Process`, `Concept`) for all projects including **SightSpoke**. |
 | `public/knowledge/education.md` | BS Computer Science at Superior University, Lahore (Expected 2028) and practical learning approach. |
 | `public/knowledge/experience.md` | AI Engineering Internship at XBOT Labs (Lahore) and hands-on engineering experience. |
-| `public/knowledge/certifications.md` | AI certifications from Anthropic and Google, plus continuous technical exploration. |
+| `public/knowledge/certifications.md` | Verified certifications from Google Cloud (*Introduction to Generative AI*), Anthropic (*Claude 101*, *Introduction to Agent Skills*, *Model Context Protocol*, *AI Fluency*), and Sololearn (*Introduction to SQL*), plus continuous technical exploration. |
 | `public/knowledge/career-goals.md` | Target roles, career focus, and 5 core software/AI engineering principles. |
 
 ---
@@ -240,8 +242,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 │   │   └── sitemap.ts              # Dynamic sitemap.xml
 │   ├── components/
 │   │   ├── layout/                 # Navbar & Footer
-│   │   ├── sections/               # Hero, TechLoop, About, Overview, Skills, ThoughtLine, Projects, Engineering, Experience, Invite, Contact
-│   │   └── ui/                     # IntroGate, FloatingChatbot, ChatbotView, Glass, Tilt, etc.
+│   │   ├── sections/               # Hero, TechMarquee3D, TechLoop, About, Overview, Skills, ThoughtLine, Projects, LaptopShowcase, Engineering, Certifications, Experience, Invite, Contact
+│   │   └── ui/                     # IntroGate, SmoothScroll, FloatingChatbot, ChatbotView, Glass, Tilt, etc.
 │   ├── data/                       # Portfolio structured data (projects, skills, experience, site-config)
 │   ├── lib/
 │   │   ├── chatbot-prompt.ts       # Short behavioral system prompt & context formatter
