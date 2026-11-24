@@ -13,9 +13,9 @@ export default function LaptopShowcaseSection() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    mass: 0.2,
+    stiffness: 120,
+    damping: 26,
+    mass: 0.28,
   });
 
   // Beat 1 (enter + open): 0.08 -> 0.48 | Hold: 0.48 -> 0.58 | Beat 2 (close + shrink + exit): 0.58 -> 0.78

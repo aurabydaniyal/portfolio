@@ -23,7 +23,7 @@ export default function ExperienceSection() {
     <section id="experience" className="section">
       <div className="container">
         <Reveal>
-          <p className="eyebrow">05 — Background</p>
+          <p className="eyebrow">06 — Background</p>
           <h2 className="h-section">
             <EncryptedText text="Experience & education" revealDelayMs={50} encryptedClassName="enc-scramble" revealedClassName="enc-revealed" />
           </h2>

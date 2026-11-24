@@ -10,10 +10,12 @@ import ThoughtLineSection from "@/components/sections/ThoughtLineSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import LaptopShowcaseSection from "@/components/sections/LaptopShowcaseSection";
 import EngineeringSection from "@/components/sections/EngineeringSection";
+import CertificationsSection from "@/components/sections/CertificationsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import InviteSection from "@/components/sections/InviteSection";
 import ContactSection from "@/components/sections/ContactSection";
 import ScrollTheme from "@/components/ui/ScrollTheme";
+import SmoothScroll from "@/components/ui/SmoothScroll";
 import BackToTop from "@/components/ui/BackToTop";
 import FloatingChatbot from "@/components/ui/FloatingChatbot";
 import PortfolioBackground from "@/components/ui/PortfolioBackground";
@@ -27,6 +29,7 @@ export default function Home() {
       <IntroGate />
       <div id="site-root">
         <PortfolioBackground />
+        <SmoothScroll />
         <ScrollTheme />
         <a href="#about" className="skip">Skip to content</a>
         <Navbar />
@@ -43,6 +46,7 @@ export default function Home() {
           <ProjectsSection />
           <LaptopShowcaseSection />
           <EngineeringSection />
+          <CertificationsSection />
           <ExperienceSection />
           <InviteSection />
           <ContactSection />

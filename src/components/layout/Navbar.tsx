@@ -17,6 +17,7 @@ const links = [
   { href: "#stack", label: "Stack", icon: icon("M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5") },
   { href: "#work", label: "Work", icon: icon("M3 7h18v13H3zM8 7V4h8v3") },
   { href: "#engineering", label: "Engineering", icon: icon("M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14") },
+  { href: "#certifications", label: "Certifications", icon: icon("M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.2 13.9L7 21l5-2.5L17 21l-1.2-7.1") },
   { href: "#experience", label: "Experience", icon: icon("M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z") },
   { href: "#contact", label: "Contact", icon: icon("M4 5h16v14H4zM4 7l8 6 8-6") },
 ];
@@ -69,7 +70,7 @@ export default function Navbar() {
       if (!menuRef.current?.contains(t) && !btnRef.current?.contains(t)) setOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth > 880) setOpen(false);
+      if (window.innerWidth > 960) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointer);

@@ -10,7 +10,7 @@ export default function ContactSection() {
       <div className="container">
         <Reveal>
           <div className="contact-free">
-            <p className="eyebrow">06 — Contact</p>
+            <p className="eyebrow">07 — Contact</p>
             <h2 className="h-section">
               <EncryptedText
                 text="Have an idea worth building?"

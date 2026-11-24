@@ -9,7 +9,7 @@ import FadeContent from "@/components/FadeContent";
  */
 export default function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   return (
-    <FadeContent blur={false} duration={0.7} ease="power2.out" delay={delay} threshold={0.1}>
+    <FadeContent blur={false} duration={0.88} ease="power3.out" delay={delay} threshold={0.08}>
       {children}
     </FadeContent>
   );
