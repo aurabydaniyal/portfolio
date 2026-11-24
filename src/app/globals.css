@@ -1194,20 +1194,21 @@ img, svg, canvas, video { max-width: 100%; }
 .intro-loader-count {
   position: fixed;
   right: max(22px, env(safe-area-inset-right));
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 120;
   pointer-events: none;
   text-align: right;
-  animation: revealUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: revealUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .intro-loader-count__num {
   font-family: var(--font-display), var(--font-inter), sans-serif;
-  font-size: clamp(40px, 7.5vw, 68px);
+  font-size: clamp(42px, 8vw, 72px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
-  text-shadow: 0 8px 30px var(--glow-lg);
+  text-shadow: 0 8px 32px var(--glow-lg);
 }
 
 @keyframes fogEnter {

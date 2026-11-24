@@ -60,6 +60,8 @@ export default function IntroGate() {
   const fibersWrapRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<Phase>("intro");
   const timersRef = useRef<number[]>([]);
+  const stepsDoneRef = useRef(false);
+  const countDoneRef = useRef(false);
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -154,16 +156,27 @@ export default function IntroGate() {
     setLoaderStep(0);
   }, [clearTimers]);
 
-  // Step-by-step progression through all 10 loading states
+  // Synchronized fast progression: 9 check steps (210ms each = 1.89s) lock 1:1 with CountUp 0 -> 100
   useEffect(() => {
     if (phase !== "loading") return;
     let cancelled = false;
-    const stepMs = 310;
+    stepsDoneRef.current = false;
+    countDoneRef.current = false;
+    const stepMs = 210;
 
     const fontsReady =
       typeof document !== "undefined" && "fonts" in document
         ? document.fonts.ready.catch(() => undefined)
         : Promise.resolve();
+
+    const maybeFinish = () => {
+      if (cancelled || !stepsDoneRef.current || !countDoneRef.current) return;
+      fontsReady.then(() => {
+        if (cancelled) return;
+        const id = window.setTimeout(() => finishIntoPortfolio(false), 260);
+        timersRef.current.push(id);
+      });
+    };
 
     let step = 0;
     const next = () => {
@@ -174,21 +187,34 @@ export default function IntroGate() {
         const id = window.setTimeout(next, stepMs);
         timersRef.current.push(id);
       } else {
-        fontsReady.then(() => {
-          if (cancelled) return;
-          const id = window.setTimeout(() => finishIntoPortfolio(false), 450);
-          timersRef.current.push(id);
-        });
+        stepsDoneRef.current = true;
+        maybeFinish();
       }
     };
 
     const first = window.setTimeout(next, stepMs);
     timersRef.current.push(first);
 
+    // Fallback guard in case CountUp callback was skipped on reduced motion
+    const guard = window.setTimeout(() => {
+      countDoneRef.current = true;
+      stepsDoneRef.current = true;
+      maybeFinish();
+    }, 2400);
+    timersRef.current.push(guard);
+
     return () => {
       cancelled = true;
     };
   }, [phase, finishIntoPortfolio]);
+
+  const handleCountEnd = useCallback(() => {
+    countDoneRef.current = true;
+    if (stepsDoneRef.current && phaseRef.current === "loading") {
+      const id = window.setTimeout(() => finishIntoPortfolio(false), 260);
+      timersRef.current.push(id);
+    }
+  }, [finishIntoPortfolio]);
 
   // Forward keyboard scroll keys (ArrowDown, PageDown, Space) into the ScrollExpand container
   useEffect(() => {
@@ -389,11 +415,11 @@ export default function IntroGate() {
                   <CountUp
                     from={0}
                     to={100}
-                    suffix="%"
-                    duration={2.85}
+                    duration={1.89}
                     trigger="load"
-                    easing="easeOut"
+                    easing="linear"
                     mode="count"
+                    onEnd={handleCountEnd}
                   />
                 </div>
               </div>

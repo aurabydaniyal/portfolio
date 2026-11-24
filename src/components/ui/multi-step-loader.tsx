@@ -60,7 +60,7 @@ const LoaderCore = ({
             className={cn("text-left flex items-center gap-3.5 mb-4")}
             initial={{ opacity: 0, y: -(value * 40) }}
             animate={{ opacity: opacity, y: -(value * 40) }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden={distance > 0 ? true : undefined}
           >
             <div className="shrink-0">
