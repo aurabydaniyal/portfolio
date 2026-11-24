@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         reply,
-        assistant: "Daniyal's Bot",
+        assistant: "DETA AI",
         // Public knowledge-base section labels only (the source files are already public); used for the UI trace
         sources: topChunks.map((c) => ({
           section: c.section,

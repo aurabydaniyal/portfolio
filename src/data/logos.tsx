@@ -1,66 +1,106 @@
 import type { ReactNode } from "react";
 import {
-  siPython, siFastapi, siReact, siNextdotjs, siTypescript, siJavascript, siLangchain, siOllama,
-  siHuggingface, siOpencv, siMediapipe, siPostgresql, siMongodb, siMysql, siTailwindcss, siNodedotjs,
-  siFlask, siGithub, siN8n, siFlutter,
+  siAndroidstudio,
+  siExpress,
+  siFastapi,
+  siFlask,
+  siFlutter,
+  siGithub,
+  siHuggingface,
+  siJavascript,
+  siLangchain,
+  siMediapipe,
+  siMongodb,
+  siMysql,
+  siN8n,
+  siNextdotjs,
+  siNodedotjs,
+  siOllama,
+  siOpencv,
+  siPostgresql,
+  siPostman,
+  siPython,
+  siReact,
+  siTailwindcss,
+  siTypescript,
 } from "simple-icons";
-import { skillCategories } from "@/data/skills";
-import { projects } from "@/data/projects";
 
-type Brand = { path: string };
+type BrandIcon = { path: string } | "chromadb" | "antigravity";
 
-/** Display name → icon. A logo is only shown if the name exists in the skills data or a project stack. */
-const brandIcons: { name: string; icon: Brand | null; aliases?: string[] }[] = [
-  { name: "Python", icon: siPython },
-  { name: "FastAPI", icon: siFastapi },
-  { name: "React", icon: siReact },
-  { name: "Next.js", icon: siNextdotjs },
-  { name: "TypeScript", icon: siTypescript },
-  { name: "JavaScript", icon: siJavascript },
-  { name: "LangChain", icon: siLangchain },
-  { name: "Ollama", icon: siOllama },
-  { name: "ChromaDB", icon: null },
-  { name: "Hugging Face", icon: siHuggingface },
-  { name: "OpenCV", icon: siOpencv },
-  { name: "MediaPipe", icon: siMediapipe },
-  { name: "PostgreSQL", icon: siPostgresql },
-  { name: "MongoDB", icon: siMongodb },
-  { name: "MySQL", icon: siMysql },
-  { name: "Tailwind CSS", icon: siTailwindcss },
-  { name: "Node.js", icon: siNodedotjs },
-  { name: "Flask", icon: siFlask },
-  { name: "Git & GitHub", icon: siGithub },
-  { name: "n8n", icon: siN8n },
-  { name: "React Native", icon: siReact },
-  { name: "Flutter", icon: siFlutter },
+export interface SkillBrand {
+  name: string;
+  category: string;
+  icon: BrandIcon;
+}
+
+export const SKILL_BRANDS: SkillBrand[] = [
+  { name: "React", category: "Frontend", icon: siReact },
+  { name: "Next.js", category: "Full-Stack", icon: siNextdotjs },
+  { name: "Node.js", category: "Backend", icon: siNodedotjs },
+  { name: "Express.js", category: "Backend API", icon: siExpress },
+  { name: "MongoDB", category: "NoSQL DB", icon: siMongodb },
+  { name: "PostgreSQL", category: "Relational DB", icon: siPostgresql },
+  { name: "MySQL", category: "Relational DB", icon: siMysql },
+  { name: "ChromaDB", category: "Vector DB", icon: "chromadb" },
+  { name: "LangChain", category: "AI / LLM", icon: siLangchain },
+  { name: "Ollama", category: "Local LLM", icon: siOllama },
+  { name: "FastAPI", category: "Python API", icon: siFastapi },
+  { name: "Flask", category: "Python Web", icon: siFlask },
+  { name: "React Native", category: "Mobile", icon: siReact },
+  { name: "Flutter", category: "Mobile", icon: siFlutter },
+  { name: "Android Studio", category: "Android", icon: siAndroidstudio },
+  { name: "Antigravity", category: "Agentic IDE", icon: "antigravity" },
+  { name: "Postman", category: "API Testing", icon: siPostman },
+  { name: "TypeScript", category: "Language", icon: siTypescript },
+  { name: "JavaScript", category: "Language", icon: siJavascript },
+  { name: "Tailwind CSS", category: "Styling", icon: siTailwindcss },
+  { name: "OpenCV", category: "Vision", icon: siOpencv },
+  { name: "Python", category: "AI / Core", icon: siPython },
+  { name: "Hugging Face", category: "AI Models", icon: siHuggingface },
+  { name: "MediaPipe", category: "Vision", icon: siMediapipe },
+  { name: "Git & GitHub", category: "Workflow", icon: siGithub },
+  { name: "n8n", category: "Automation", icon: siN8n },
 ];
 
-const known = new Set<string>([
-  ...skillCategories.flatMap((c) => c.items.map((i) => i.name)),
-  ...projects.flatMap((p) => p.technologies),
-]);
+/** Renders a clean strictly monochrome SVG mark for any skill brand. */
+export function BrandGlyph({ icon, size = 22 }: { icon: BrandIcon; size?: number }) {
+  if (icon === "chromadb") {
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <ellipse cx="12" cy="6" rx="7" ry="3" />
+        <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
+      </svg>
+    );
+  }
+  if (icon === "antigravity") {
+    return (
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3L4.5 20h3.3l1.7-4h5l1.7 4h3.3L12 3z" />
+        <path d="M9.8 13.2a6.2 6.2 0 0 1 4.4 0" />
+        <circle cx="12" cy="8.5" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  );
+}
 
-function Mark({ icon, name }: { icon: Brand | null; name: string }) {
+function Mark({ icon, name }: { icon: BrandIcon; name: string }) {
   return (
     <span className="logo-chip">
-      {icon ? (
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-          <path d={icon.path} />
-        </svg>
-      ) : (
-        // ChromaDB has no logo in the icon set — a neutral database glyph is used instead of a made-up logo.
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <ellipse cx="12" cy="6" rx="7" ry="3" />
-          <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" />
-        </svg>
-      )}
+      <BrandGlyph icon={icon} size={22} />
       <span>{name}</span>
     </span>
   );
 }
 
 export function getLogoItems(): { node: ReactNode; title: string; ariaLabel: string }[] {
-  return brandIcons
-    .filter((b) => known.has(b.name))
-    .map((b) => ({ node: <Mark icon={b.icon} name={b.name} />, title: b.name, ariaLabel: b.name }));
+  return SKILL_BRANDS.map((b) => ({
+    node: <Mark icon={b.icon} name={b.name} />,
+    title: b.name,
+    ariaLabel: b.name,
+  }));
 }

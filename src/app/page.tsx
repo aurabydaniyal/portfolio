@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
+import TechMarquee3DSection from "@/components/sections/TechMarquee3DSection";
 import TechLoopSection from "@/components/sections/TechLoopSection";
 import AboutSection from "@/components/sections/AboutSection";
 import OverviewSection from "@/components/sections/OverviewSection";
@@ -31,7 +32,7 @@ export default function Home() {
         <Navbar />
         <main>
           <HeroSection />
-          <TechLoopSection />
+          <TechMarquee3DSection />
           <div className="hero-contact-slot hero-contact-slot--desktop container">
             <HeroContactCard />
           </div>
@@ -45,6 +46,7 @@ export default function Home() {
           <ExperienceSection />
           <InviteSection />
           <ContactSection />
+          <TechLoopSection showHeading={false} variant="footer" />
         </main>
         <Footer />
         <GradualBlur

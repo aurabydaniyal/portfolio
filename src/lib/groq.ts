@@ -60,8 +60,8 @@ async function callGroq(
       { role: "system", content: contextMessage },
       ...history,
     ],
-    temperature: 0.3,
-    max_tokens: 1024,
+    temperature: 0.25,
+    max_tokens: 720,
   };
   if (model.startsWith("openai/gpt-oss")) payload.reasoning_effort = "low";
 
@@ -123,7 +123,7 @@ export async function generateGroqChatCompletion(
   }
 
   const history = messages
-    .slice(-10)
+    .slice(-8)
     .map((m) => ({
       role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
       content: String(m.content || "").trim().slice(0, 1500),
@@ -138,9 +138,10 @@ export async function generateGroqChatCompletion(
       return await callGroq(apiKey, candidate, history, retrievedChunks);
     } catch (err) {
       lastError = err;
-      const unavailable =
-        err instanceof GroqHttpError && (err.code === "model_not_found" || err.status === 404);
-      if (!unavailable) break;
+      const canFallback =
+        err instanceof GroqHttpError &&
+        (err.code === "model_not_found" || err.status === 404 || err.status === 429);
+      if (!canFallback) break;
     }
   }
 

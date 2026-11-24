@@ -1,11 +1,22 @@
 import LogoLoop from "@/components/LogoLoop";
 import { getLogoItems } from "@/data/logos";
 
-export default function TechLoopSection() {
+interface TechLoopSectionProps {
+  showHeading?: boolean;
+  variant?: "default" | "footer";
+}
+
+export default function TechLoopSection({
+  showHeading = true,
+  variant = "default",
+}: TechLoopSectionProps) {
   const logos = getLogoItems();
   return (
-    <section className="tech-loop" aria-label="Technologies I work with">
-      <p className="eyebrow tech-loop__label">Tools &amp; technologies I use</p>
+    <section
+      className={`tech-loop${variant === "footer" ? " tech-loop--footer" : ""}`}
+      aria-label="Technologies I work with"
+    >
+      {showHeading && <p className="eyebrow tech-loop__label">Tools &amp; technologies I use</p>}
       <LogoLoop
         logos={logos}
         speed={55}

@@ -53,8 +53,8 @@ const CHAT_PLACEHOLDERS = [
   "Who is Muhammad Daniyal?",
   "What AI, Computer Vision & RAG systems has he built?",
   "What are Daniyal's technical skills & experience?",
-  "How does Qdrant vector search work in RAG?",
-  "Ask any Python, CS, or AI question...",
+  "Tell me about his education and internships...",
+  "How can I hire or contact Daniyal?",
 ];
 
 const STOP = new Set(
