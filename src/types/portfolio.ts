@@ -25,7 +25,7 @@ export type SkillCategory = {
   alsoExplored?: string[];
 };
 
-export type ProjectStatus = "Built" | "In Progress" | "In-Process" | "Prototype" | "Concept";
+export type ProjectStatus = "Built" | "Created" | "In Progress" | "In-Process" | "Prototype" | "Concept";
 
 export type Project = {
   title: string;

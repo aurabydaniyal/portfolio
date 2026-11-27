@@ -38,8 +38,8 @@ export const projects: Project[] = [
     title: "Vision Lens",
     slug: "vision-lens",
     category: "AI Application · Computer Vision · Multimodal",
-    status: "In-Process",
-    statusNote: "Project report finalized; implementation is in process.",
+    status: "Created",
+    statusNote: "Created · Live at vision-lens-v1.vercel.app.",
     shortDescription:
       "A mobile-first live-camera app that translates text in context with OCR, object understanding and an AI assistant, instead of one captured image at a time.",
     features: [
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       "Spoken translation when speech output is enabled",
     ],
     technologies: ["Python", "FastAPI", "React", "OCR", "YOLO", "LLM / RAG", "PostgreSQL + pgvector"],
-    caveat: "In-Process, not completed. Planned features are not presented as implemented.",
+    liveUrl: "https://vision-lens-v1.vercel.app",
     futureWork: ["V2 research: MCP-based access to external information for difficult cases"],
     featured: true,
   },

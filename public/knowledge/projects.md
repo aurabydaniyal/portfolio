@@ -37,7 +37,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
 
 ## 2. Vision Lens — Real-Time Visual Translator
 - **Category:** AI Application · Computer Vision · Multimodal
-- **Status:** In-Process (Project report finalized; implementation is currently in process).
+- **Status:** Created (Live at https://vision-lens-v1.vercel.app).
 - **Overview:** Vision Lens is a mobile-first, AI-powered live-camera translation application designed to help users understand foreign-language signs, billboards, menus, ads, and documents in real time rather than capturing one static image at a time.
 - **Key Features & Design:**
   - Live camera text recognition (OCR) and automatic source-language detection where supported by the OCR/translation pipeline.
@@ -47,7 +47,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
   - Planned Plus AI assistant ("Lensy") that combines OCR results, detected object context, and an LLM to answer user questions about what the camera sees.
   - Future V2 research direction: MCP-based access to external information for difficult translation or recognition cases.
 - **Technologies:** Python, FastAPI, React, OCR, YOLO, LLM / RAG, PostgreSQL + pgvector.
-- **Honest Status Caveat:** Vision Lens is currently In-Process and not yet completed; planned features such as the Lensy Plus assistant are described as part of the ongoing design and implementation, not claimed as already finished.
+- **Live Demo:** https://vision-lens-v1.vercel.app
 
 ## 3. Resumind AI — AI-Powered Resume Analyzer & Builder
 - **Category:** MERN Stack · AI Applications · LLM Integration · REST API Development · Full-Stack Engineering

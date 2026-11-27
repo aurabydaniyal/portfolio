@@ -511,7 +511,7 @@ html[data-intro="active"] .hero-enter { opacity: 0; transform: translateY(26px);
 /* Projects: status labels are told apart by dot style, not colour */
 .status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-jetbrains), monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); background: var(--fill); }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status.Built::before { box-shadow: 0 0 8px currentColor; }
+.status.Built::before, .status.Created::before { box-shadow: 0 0 8px currentColor; }
 .status.Prototype::before { background: transparent; border: 1.5px solid currentColor; }
 .status.Concept { color: var(--text-2); border-style: dashed; }
 .status.Concept::before { background: transparent; border: 1.5px dashed currentColor; }

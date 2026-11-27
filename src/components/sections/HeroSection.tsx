@@ -41,8 +41,8 @@ export default function HeroSection() {
 
         <div className="hero-enter" style={{ ["--i" as string]: 3 }}>
         <PinContainer
-          title="github.com/aurabydaniyal"
-          href={siteConfig.githubUrl || "https://github.com/aurabydaniyal"}
+          title="vision-lens-v1.vercel.app"
+          href="https://vision-lens-v1.vercel.app"
         >
         <div className="window mono" role="img" aria-label="Illustrative graphic: computer-vision detection, OCR overlay, retrieval nodes and an API snippet. Not a real product screenshot.">
           <div className="window-bar">
