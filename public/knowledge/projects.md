@@ -1,8 +1,8 @@
 ---
 title: "Muhammad Daniyal — Portfolio Projects"
 category: "projects"
-tags: ["projects", "sightspoke", "psychological survey", "flux.1-schnell", "vision lens", "resumind ai", "sign language reader", "offline pdf rag", "infinitysign", "hand vfx", "ca audit system", "portfolio"]
-summary: "Complete details of Muhammad Daniyal's built, in-process, and concept AI and full-stack projects, including SightSpoke, Vision Lens, Resumind AI, Offline PDF RAG Chatbot, AI Sign Language Reader, InfinitySign, and CA Audit System."
+tags: ["projects", "sightspoke", "dnova", "wireguard", "sqlite", "android", "vision lens", "yolov26", "pytorch", "lora", "email otp", "resumind ai", "sign language reader", "offline pdf rag", "infinitysign", "hand vfx", "ca audit system", "portfolio"]
+summary: "Complete details of Muhammad Daniyal's built and concept AI, Android, and full-stack projects, including SightSpoke, DNOVA, Vision Lens, Resumind AI, Offline PDF RAG Chatbot, AI Sign Language Reader, InfinitySign, and CA Audit System."
 ---
 
 # Portfolio Projects by Muhammad Daniyal
@@ -35,25 +35,41 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
   - **Additional:** Pexels API for optional fallback images
   - **Repository:** `https://github.com/aurabydaniyal/sightspoke`
 
-## 2. Vision Lens — Real-Time Visual Translator
+## 2. DNOVA — Offline & Online Android Chatting App
+- **Category:** Android · Local-Mesh Networking · Encrypted Messaging · Full-Stack
+- **Badge:** GitHub Release · Offline & Online
+- **Status:** Built (Available to download on GitHub Releases)
+- **Overview:** DNOVA is an Android chatting application built in Android Studio using Java, XML, and SQLite. It enables text messaging, voice notes, voice calling, and sharing pictures or any files seamlessly both over the internet and without internet when users are connected to the same Wi-Fi router.
+- **Key Features:**
+  - Available as a packaged Android release to download directly from GitHub Releases.
+  - Supports text messaging, voice messages, voice calling, and sharing images or any file formats.
+  - Dual-mode networking: works over the internet or completely offline over a local router / LAN connection.
+  - Nearby device tracking paired with a preinstalled WireGuard VPN tunnel for encrypted communication.
+  - Local message and media storage backed by SQLite, built with Java and XML in Android Studio.
+  - Registered unique username and unique identifier per user supplied by a deployed backend username provider.
+- **Technologies:** Java, XML, Android Studio, SQLite, WireGuard VPN, Nearby Device Tracking, Backend Username Provider, GitHub Releases.
+
+## 3. Vision Lens — Real-Time Visual Translator
 - **Category:** AI Application · Computer Vision · Multimodal
-- **Status:** Created (Live at https://vision-lens-v1.vercel.app).
+- **Status:** Built (Live at https://vision-lens-v1.vercel.app)
 - **Overview:** Vision Lens is a mobile-first, AI-powered live-camera translation application designed to help users understand foreign-language signs, billboards, menus, ads, and documents in real time rather than capturing one static image at a time.
 - **Key Features & Design:**
   - Live camera text recognition (OCR) and automatic source-language detection where supported by the OCR/translation pipeline.
-  - Translated text overlaid directly in visual context near the original text (English output for Lite; additional languages planned for Plus).
-  - YOLO-based object selection and classification workflow.
+  - Translated text overlaid directly near the original text in real time.
+  - Object selection and detection powered by YOLOv26 and PyTorch with LoRA fine-tuning.
+  - Secure Email OTP authentication for verified user sign-in and session protection.
   - Spoken translation output (text-to-speech) when speech mode is enabled.
-  - Planned Plus AI assistant ("Lensy") that combines OCR results, detected object context, and an LLM to answer user questions about what the camera sees.
+  - AI assistant ("Lensy") combining OCR results, detected object context, and an LLM to answer user questions about what the camera sees.
   - Future V2 research direction: MCP-based access to external information for difficult translation or recognition cases.
-- **Technologies:** Python, FastAPI, React, OCR, YOLO, LLM / RAG, PostgreSQL + pgvector.
+- **Technologies:** Python, FastAPI, React, PyTorch, YOLOv26, LoRA, OCR, Email OTP, LLM / RAG, PostgreSQL + pgvector.
 - **Live Demo:** https://vision-lens-v1.vercel.app
 
-## 3. Resumind AI — AI-Powered Resume Analyzer & Builder
+## 4. Resumind AI — AI-Powered Resume Analyzer & Builder
 - **Category:** MERN Stack · AI Applications · LLM Integration · REST API Development · Full-Stack Engineering
-- **Status:** Built
+- **Status:** Built (App also available to download on GitHub)
 - **Overview:** Resumind AI is a full-stack, AI-powered web application that helps job seekers build professional resumes, analyze resume content, and improve job applications with structured, personalized AI feedback.
 - **Key Features:**
+  - **App Available on GitHub:** Also available to download directly from GitHub.
   - AI resume analysis providing structured rubric feedback and a transparent score.
   - Actionable recommendations for clarity, relevance, skills alignment, and impact.
   - Customizable resume templates for creating and editing professional resumes directly in the browser.
@@ -62,7 +78,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
   - Shared REST API backend architecture designed to support both the web app and a future mobile client.
 - **Technologies:** React.js, Vite, Tailwind CSS, GSAP, Three.js, Node.js, Express.js, REST APIs, MongoDB Atlas, Mongoose, Groq API, LLMs, Vercel.
 
-## 4. Offline Multi-PDF RAG Chatbot
+## 5. Offline Multi-PDF RAG Chatbot
 - **Category:** RAG · Local LLMs · Document Q&A
 - **Badge:** Offline · Local-first
 - **Status:** Built (Built by Muhammad Daniyal; runs locally without a public cloud demo link).
@@ -76,7 +92,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
 - **Technologies:** Python, LangChain, Ollama, ChromaDB, RAG.
 - **Caveat:** Internet access is only needed initially to install software dependencies and download the local models.
 
-## 5. AI Sign Language Reader
+## 6. AI Sign Language Reader
 - **Category:** Computer Vision · Accessibility · Speech/Text
 - **Status:** Built
 - **Overview:** A camera-based computer-vision accessibility application that recognizes supported hand gestures and maps them to text and spoken audio.
@@ -88,7 +104,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
   - Implements backend routes for gesture prediction, text-to-gesture lookup, user history, and usage statistics (with 93.2% reported recognition accuracy on internal tests; formal evaluation methodology and test set documentation noted as a caveat on the portfolio).
 - **Technologies:** Python, Flask, MediaPipe, OpenCV, MySQL, Web Speech API, pyttsx3.
 
-## 6. InfinitySign — Neon Hand VFX (Hand VFX)
+## 7. InfinitySign — Neon Hand VFX (Hand VFX)
 - **Category:** Computer Vision · Real-time Graphics · Hand Tracking
 - **Status:** Built
 - **Overview:** An interactive, real-time computer-vision visual effects experience that tracks the user's hands via webcam and wraps detected hands in cinematic neon aura and power-hand graphics.
@@ -98,7 +114,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
   - Dual-hand interaction: detects when both hands are visible and connects them with dynamic laser-beam-style visual effects.
 - **Technologies:** JavaScript, MediaPipe, Hand tracking, Real-time graphics.
 
-## 7. CA Management & Audit System
+## 8. CA Management & Audit System
 - **Category:** AI Agents · RAG · Workflow Automation
 - **Status:** Concept (Exploratory / Proposed system — not a completed product).
 - **Overview:** A local-first, AI-assisted chartered accountancy (CA) and audit workflow concept designed to organize audit evidence and documentation while keeping a human auditor approving every sensitive decision.
@@ -110,7 +126,7 @@ Every project in Muhammad Daniyal's portfolio carries an honest status label (`B
 - **Planned Technologies:** n8n, LLMs, Model Context Protocol (MCP), PostgreSQL + pgvector, Python / FastAPI.
 - **Honest Caveat:** This is a system architecture concept only; no autonomous audit authority or compliance certification is claimed.
 
-## 8. AI Portfolio Website & Qdrant RAG Assistant (This Website)
+## 9. AI Portfolio Website & Qdrant RAG Assistant (This Website)
 - **Category:** Full-Stack AI Web Application · RAG · Next.js
 - **Status:** Built
 - **Overview:** Muhammad Daniyal's interactive portfolio website featuring a custom Qdrant-powered RAG AI assistant ("Daniyal's Bot") that retrieves verified portfolio knowledge chunks via 384-dimensional vector embeddings (`sentence-transformers/all-MiniLM-L6-v2`) and generates grounded answers using Groq LLMs.

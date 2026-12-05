@@ -35,7 +35,8 @@ Turning language-model capabilities into user-facing workflows, with retrieval g
 Working with pretrained models and libraries to read and understand camera input.
 - **Primary Focus:**
   - Optical Character Recognition (OCR) — extracting text from images and live camera frames
-  - YOLO / YOLOv8 — object detection and selection workflows
+  - YOLO / YOLOv26 — object detection and selection workflows
+  - PyTorch & LoRA — fine-tuning and running VisionLens object workflows alongside pretrained vision stacks
   - OpenCV — image and video capture, frame handling, and preprocessing
   - MediaPipe — 21-point hand-landmark perception and real-time hand tracking pipelines
 - **Also Used:**
@@ -79,8 +80,8 @@ Grouped by role across relational, document, and vector retrieval systems.
   - **ChromaDB:** Local vector storage used in the Offline Multi-PDF RAG Chatbot.
   - **pgvector:** Vector similarity search inside PostgreSQL.
 
-## Mobile Development (Intermediate Level)
-- **Android Studio:** Kotlin, Java, and XML Android development.
+## Mobile Development & Local Networking
+- **Android Studio (Java + XML & Kotlin):** Android app engineering including **DNOVA**, using SQLite storage, nearby device tracking, and a preinstalled WireGuard VPN tunnel for both internet and local router offline messaging.
 - **React Native (Intermediate):** Cross-platform mobile app development with React.
 - **Flutter (Intermediate):** Cross-platform mobile app development with Dart.
 

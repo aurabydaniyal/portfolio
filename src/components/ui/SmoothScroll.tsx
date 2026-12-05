@@ -25,9 +25,16 @@ export default function SmoothScroll() {
       prevent: (node) =>
         Boolean(
           node instanceof Element &&
-            node.closest(".chatbot-fullscreen-layer, .chatbot-launch-portal, [data-lenis-prevent]"),
+            node.closest(
+              ".intro-gate, .chatbot-fullscreen-layer, .chatbot-launch-portal, .cert-modal-wrap, .cert-modal-backdrop, [data-lenis-prevent]",
+            ),
         ),
     });
+
+    // Keep Lenis paused while the fixed IntroGate scroller owns the viewport
+    if (document.documentElement.dataset.intro === "active" || document.querySelector(".intro-gate")) {
+      lenis.stop();
+    }
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
@@ -47,16 +54,34 @@ export default function SmoothScroll() {
       } else {
         // Wait one frame so FloatingChatbot restores window.scrollY before Lenis resumes
         restoreRaf = window.requestAnimationFrame(() => {
+          if (document.documentElement.dataset.intro !== "active") {
+            lenis.start();
+            lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+          }
+        });
+      }
+    };
+
+    const onIntroChange = (event: Event) => {
+      const detail = (event as CustomEvent<{ locked?: boolean }>).detail;
+      window.cancelAnimationFrame(restoreRaf);
+      if (detail?.locked) {
+        lenis.stop();
+      } else {
+        restoreRaf = window.requestAnimationFrame(() => {
           lenis.start();
           lenis.scrollTo(window.scrollY, { immediate: true, force: true });
         });
       }
     };
+
     window.addEventListener("portfolio-chat-toggle", onChatToggle);
+    window.addEventListener("portfolio-intro-change", onIntroChange);
 
     return () => {
       window.cancelAnimationFrame(restoreRaf);
       window.removeEventListener("portfolio-chat-toggle", onChatToggle);
+      window.removeEventListener("portfolio-intro-change", onIntroChange);
       gsap.ticker.remove(tick);
       lenis.off("scroll", onScroll);
       lenis.destroy();

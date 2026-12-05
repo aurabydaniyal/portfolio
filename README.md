@@ -27,7 +27,7 @@ Designed to showcase AI engineering, Retrieval-Augmented Generation (RAG), compu
 - **Expandable Certifications Showcase:** Numbered vertical credential cards (`1`–`6`) for **Google Cloud** (*Introduction to Generative AI*), **Anthropic** (*Claude 101*, *Introduction to Agent Skills*, *Model Context Protocol*, *AI Fluency*), and **Sololearn** (*Introduction to SQL*), opening into responsive mobile-friendly preview modals.
 - **iOS Liquid Glass System:** Consistent translucent glassmorphism across cards, navigation, buttons, and chat surfaces with light/dark theme support.
 - **Full-Read ScrollStack Cards:** Project and Engineering cards smoothly pin and stack on scroll (`ScrollStack`) only after the full height of taller cards has been read, adapting automatically to single-column mobile screens.
-- **Featured Projects Showcase:** Includes **SightSpoke** (AI-Powered Psychological Survey Platform with FLUX.1-schnell & Groq Llama 3.3 70B), **Vision Lens**, **Resumind AI**, **Offline Multi-PDF RAG Chatbot**, **AI Sign Language Reader**, **InfinitySign — Neon Hand VFX**, and **CA Management & Audit System**.
+- **Featured Projects Showcase:** Includes **SightSpoke** (AI-Powered Psychological Survey Platform with FLUX.1-schnell & Groq Llama 3.3 70B), **DNOVA** (Offline & Online Android Chat App in Java, XML, SQLite, Nearby Device Tracking & WireGuard VPN via GitHub Releases), **Vision Lens** (Built with YOLOv26, PyTorch, LoRA, OCR & Email OTP at `vision-lens-v1.vercel.app`), **Resumind AI** (with app downloadable on GitHub), **Offline Multi-PDF RAG Chatbot**, **AI Sign Language Reader**, **InfinitySign — Neon Hand VFX**, and **CA Management & Audit System**.
 - **Mobile-First Polish:** Seamless bottom-edge viewport feathering (`GradualBlur`) and native-style mobile virtual keyboard handling (`window.visualViewport` sync) that keeps the **DETA AI** header and input bar locked cleanly above the mobile keyboard.
 - **SEO & Structured Data:** Complete Open Graph, Twitter Card, `robots.txt`, `sitemap.xml`, and Schema.org `Person` + `WebSite` JSON-LD metadata.
 
@@ -75,7 +75,7 @@ All portfolio facts used by the chatbot live in `public/knowledge/*.md` as the s
 | :--- | :--- |
 | `public/knowledge/profile.md` | Personal introduction, professional identity, summary, focus areas, and public contact links. |
 | `public/knowledge/skills.md` | Programming languages, AI/LLM/RAG stack, Computer Vision, Backend, Frontend, Databases/Vector DBs, Mobile, and theoretical ML/DL foundations. |
-| `public/knowledge/projects.md` | Complete details, features, tech stacks, repositories, and honest status labels (`Built`, `In-Process`, `Concept`) for all projects including **SightSpoke**. |
+| `public/knowledge/projects.md` | Complete details, features, tech stacks, repositories, and honest status labels (`Built`, `Concept`) for all projects including **SightSpoke**, **DNOVA**, **Vision Lens** (`YOLOv26`, `PyTorch`, `LoRA`, `Email OTP`), and **Resumind AI**. |
 | `public/knowledge/education.md` | BS Computer Science at Superior University, Lahore (Expected 2028) and practical learning approach. |
 | `public/knowledge/experience.md` | AI Engineering Internship at XBOT Labs (Lahore) and hands-on engineering experience. |
 | `public/knowledge/certifications.md` | Verified certifications from Google Cloud (*Introduction to Generative AI*), Anthropic (*Claude 101*, *Introduction to Agent Skills*, *Model Context Protocol*, *AI Fluency*), and Sololearn (*Introduction to SQL*), plus continuous technical exploration. |

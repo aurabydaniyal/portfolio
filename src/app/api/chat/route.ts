@@ -85,6 +85,7 @@ export async function POST(req: NextRequest) {
     const messages: ChatMessage[] =
       rawMessages.length > 0
         ? rawMessages
+            .slice(-12)
             .filter(
               (m: unknown): m is ChatMessage =>
                 Boolean(m) &&
@@ -142,10 +143,14 @@ export async function POST(req: NextRequest) {
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (err: unknown) {
-    const safeMessage =
-      err instanceof Error && err.message
-        ? err.message
-        : "Unable to generate a response right now. Please try again shortly.";
+    const rawMsg = err instanceof Error ? err.message : "";
+    const isKnownClientSafe =
+      rawMsg.startsWith("The AI service") ||
+      rawMsg.startsWith("Rate limit reached") ||
+      rawMsg.startsWith("Unable to generate a response");
+    const safeMessage = isKnownClientSafe
+      ? rawMsg
+      : "Unable to generate a response right now. Please try again shortly.";
     return NextResponse.json(
       { error: safeMessage },
       { status: 500, headers: { "Cache-Control": "no-store" } },

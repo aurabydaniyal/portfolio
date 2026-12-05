@@ -24,9 +24,8 @@ function isAuthorized(req: NextRequest): boolean {
 
   if (!provided) return false;
 
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expectedSecret);
-  if (a.length !== b.length) return false;
+  const a = crypto.createHash("sha256").update(provided).digest();
+  const b = crypto.createHash("sha256").update(expectedSecret).digest();
   return crypto.timingSafeEqual(a, b);
 }
 

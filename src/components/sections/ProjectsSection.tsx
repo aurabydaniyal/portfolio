@@ -29,6 +29,16 @@ function shortProjectName(title: string): string {
   return title.split(/\s+—\s+/)[0].trim();
 }
 
+function renderFeatureText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, idx) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+      <strong key={idx}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Generates lightweight monochrome WebGL SVG textures so MorphSlider morphs without external network fetches. */
 function buildProjectBackdropUri(index: number, isDark: boolean): string {
   const bgA = isDark ? "#08080a" : "#e9e9e6";
@@ -66,10 +76,12 @@ function buildProjectBackdropUri(index: number, isDark: boolean): string {
 function Card({ p, isMobile }: { p: Project; isMobile: boolean }) {
   const isDark = useIsDark();
 
+  const targetUrl = p.repoUrl || p.liveUrl || GITHUB_REPOS_URL;
+
   const handleSlideConfirm = () =>
     new Promise<void>((resolve) => {
       setTimeout(() => {
-        window.open(GITHUB_REPOS_URL, "_blank", "noopener,noreferrer");
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
         resolve();
       }, 450);
     });
@@ -86,7 +98,7 @@ function Card({ p, isMobile }: { p: Project; isMobile: boolean }) {
       <div className="project-body-scroll">
         <ul>
           {p.features.map((f) => (
-            <li key={f}>{f}</li>
+            <li key={f}>{renderFeatureText(f)}</li>
           ))}
         </ul>
         <ul className="badges" style={{ listStyle: "none", padding: 0, margin: 0 }}>
@@ -134,7 +146,7 @@ function Card({ p, isMobile }: { p: Project; isMobile: boolean }) {
       >
         <SlideCommit
           label="Slide to Go"
-          doneLabel="Opened GitHub"
+          doneLabel={p.liveUrl && !p.repoUrl ? "Opened Live" : "Opened GitHub"}
           errorLabel="Try again"
           onConfirm={handleSlideConfirm}
           width={isMobile ? 248 : 284}

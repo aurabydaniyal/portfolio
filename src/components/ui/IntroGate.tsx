@@ -269,6 +269,7 @@ export default function IntroGate() {
       ref={rootRef}
       className="intro-gate"
       data-phase={phase}
+      data-lenis-prevent=""
       role="dialog"
       aria-modal="true"
       aria-label={siteConfig.name}
