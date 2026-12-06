@@ -3,7 +3,7 @@ import type { ComponentType, CSSProperties, ReactNode } from "react";
 declare const FadeContent: ComponentType<{
   children?: ReactNode;
   container?: Element | string | null;
-  effect?: "fade" | "focus" | "develop" | "dissolve" | "mist" | "pixel";
+  effect?: "fade" | "rise" | "focus" | "develop" | "dissolve" | "mist" | "pixel";
   blur?: boolean | number;
   duration?: number;
   ease?: string;

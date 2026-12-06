@@ -23,7 +23,7 @@ export const overviewCards: OverviewCard[] = [
     kind: "Skill",
     title: "Computer Vision & AI Applications",
     text: "Pretrained vision models and camera input turned into useful apps.",
-    tags: pick("OCR", "YOLO / YOLOv8", "OpenCV", "MediaPipe").slice(0, 3),
+    tags: pick("OCR", "YOLO / YOLOv26", "OpenCV", "MediaPipe").slice(0, 3),
   },
   {
     kind: "Skill",

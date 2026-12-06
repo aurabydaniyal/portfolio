@@ -40,6 +40,9 @@ Working with pretrained models and libraries to read and understand camera input
   - OpenCV — image and video capture, frame handling, and preprocessing
   - MediaPipe — 21-point hand-landmark perception and real-time hand tracking pipelines
 - **Also Used:**
+  - Image Segmentation (pixel-level region & mask extraction)
+  - Image Classification (visual category prediction workflows)
+  - CNN (Convolutional Neural Networks for vision tasks)
   - Image preprocessing (preparing frames for inference)
   - Translation overlays (rendering recognized and translated text in visual context)
   - Bounding boxes, crops, and multimodal concepts
@@ -67,9 +70,10 @@ Responsive, accessible, modern web interfaces for AI-powered products.
   - Next.js (App Router, routing, server and client rendering)
   - JavaScript & TypeScript (typed interactive application logic)
   - Tailwind CSS (utility-first styling)
+  - Three.js (interactive 3D graphics & WebGL scenes)
   - HTML5 / CSS3 (semantic, responsive, mobile-first layouts)
 - **Also Used & Explored:**
-  - Framer Motion / Motion, GSAP, Three.js, Vite, Bootstrap, shadcn/ui.
+  - Framer Motion / Motion, GSAP, Vite, Bootstrap, shadcn/ui.
 
 ## Databases & Vector Storage
 Grouped by role across relational, document, and vector retrieval systems.
@@ -89,6 +93,8 @@ Grouped by role across relational, document, and vector retrieval systems.
 - **Primary Tools:** Git & GitHub (version control and collaboration), VS Code.
 - **Also Used & Explored:**
   - n8n (visual workflow automation)
+  - Antigravity (agentic AI engineering IDE)
+  - Google ADK (Agent Development Kit for multi-agent workflows)
   - Webhooks & event-driven API integrations, Pexels API
   - Model Context Protocol (MCP)
   - Docker, CI/CD, Postman, Vercel, Netlify, Render.

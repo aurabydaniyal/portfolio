@@ -141,7 +141,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   resume: ["contact", "resume", "cv", "pdf", "profile"],
   rag: ["rag", "retrieval", "qdrant", "chromadb", "pgvector", "embeddings", "vector", "llm", "langchain", "offline"],
   llm: ["llm", "ai", "groq", "ollama", "langchain", "rag", "prompt"],
-  vision: ["computer", "vision", "ocr", "yolo", "yolov8", "opencv", "mediapipe", "camera", "lens", "sign", "hand"],
+  vision: ["computer", "vision", "ocr", "yolo", "yolov26", "segmentation", "classification", "cnn", "opencv", "mediapipe", "camera", "lens", "sign", "hand"],
   cv: ["computer", "vision", "ocr", "yolo", "opencv", "mediapipe", "resume"],
 };
 

@@ -17,9 +17,9 @@ export default function SmoothScroll() {
     if (motionQuery.matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.08,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
+      wheelMultiplier: 0.9,
       touchMultiplier: 1.05,
       anchors: { offset: -84 },
       prevent: (node) =>
@@ -46,6 +46,23 @@ export default function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     let restoreRaf = 0;
+    let resizeTimer = 0;
+    const refreshLayout = () => {
+      if (document.documentElement.dataset.intro === "active") return;
+      lenis.resize();
+      ScrollTrigger.refresh();
+    };
+
+    if ("fonts" in document) {
+      document.fonts.ready.then(refreshLayout).catch(() => undefined);
+    }
+
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(refreshLayout, 180);
+    });
+    ro.observe(document.body);
+
     const onChatToggle = (event: Event) => {
       const detail = (event as CustomEvent<{ open?: boolean }>).detail;
       window.cancelAnimationFrame(restoreRaf);
@@ -57,6 +74,7 @@ export default function SmoothScroll() {
           if (document.documentElement.dataset.intro !== "active") {
             lenis.start();
             lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+            ScrollTrigger.refresh();
           }
         });
       }
@@ -71,17 +89,31 @@ export default function SmoothScroll() {
         restoreRaf = window.requestAnimationFrame(() => {
           lenis.start();
           lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+          refreshLayout();
         });
       }
     };
 
+    const onScrollTo = (event: Event) => {
+      const detail = (event as CustomEvent<{ target?: number | string; offset?: number; duration?: number }>).detail;
+      if (detail?.target === undefined) return;
+      lenis.scrollTo(detail.target, {
+        offset: detail.offset ?? 0,
+        duration: detail.duration ?? 1.15,
+      });
+    };
+
     window.addEventListener("portfolio-chat-toggle", onChatToggle);
     window.addEventListener("portfolio-intro-change", onIntroChange);
+    window.addEventListener("portfolio-scroll-to", onScrollTo);
 
     return () => {
       window.cancelAnimationFrame(restoreRaf);
+      window.clearTimeout(resizeTimer);
+      ro.disconnect();
       window.removeEventListener("portfolio-chat-toggle", onChatToggle);
       window.removeEventListener("portfolio-intro-change", onIntroChange);
+      window.removeEventListener("portfolio-scroll-to", onScrollTo);
       gsap.ticker.remove(tick);
       lenis.off("scroll", onScroll);
       lenis.destroy();

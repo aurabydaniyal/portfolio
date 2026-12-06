@@ -115,7 +115,7 @@ const jsonLd = {
         "Large Language Models (LLMs)",
         "Retrieval-Augmented Generation (RAG)",
         "Computer Vision",
-        "YOLOv8",
+        "YOLOv26",
         "OpenCV",
         "MediaPipe",
         "OCR",

@@ -15,7 +15,17 @@ export default function BackToTop() {
 
   const toTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (reduce) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    window.dispatchEvent(
+      new CustomEvent("portfolio-scroll-to", { detail: { target: 0, duration: 1.15 } }),
+    );
+    // Fallback if Lenis wasn't initialized (e.g., coarse/reduced modes)
+    if (!document.documentElement.classList.contains("lenis")) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   return (

@@ -126,6 +126,11 @@ const createNoiseMask = (target, kind, floor, extraBlur) => {
 
 const getLooks = (effect, blur, initialOpacity) => {
   const soften = amount => `blur(${amount}px)`;
+  if (effect === 'rise') {
+    return [
+      { from: { autoAlpha: initialOpacity, y: 20 }, to: { autoAlpha: 1, y: 0 }, share: 1 }
+    ];
+  }
   if (effect === 'focus') {
     return [
       { from: { autoAlpha: initialOpacity }, to: { autoAlpha: 1 }, share: 0.6 },
