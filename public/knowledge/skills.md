@@ -1,7 +1,7 @@
 ---
 title: "Muhammad Daniyal — Technical Skills & Technology Stack"
 category: "skills"
-tags: ["skills", "tech stack", "languages", "ai", "llm", "rag", "computer vision", "backend", "frontend", "databases", "vector db", "mobile", "tools"]
+tags: ["skills", "tech stack", "languages", "rust", "blockchain", "ai", "llm", "rag", "computer vision", "backend", "frontend", "databases", "vector db", "mobile", "tools"]
 summary: "Complete breakdown of Muhammad Daniyal's technical skills, primary focus areas, tools, databases, and theoretical foundations."
 ---
 
@@ -10,7 +10,7 @@ summary: "Complete breakdown of Muhammad Daniyal's technical skills, primary foc
 Muhammad Daniyal's skills are organized by domain with a clear, honest distinction between primary hands-on focus areas, additional tools used in projects, and theoretical foundations currently being studied.
 
 ## Programming Languages
-- **Primary & Applied:** Python, JavaScript, TypeScript, SQL, HTML5, CSS3.
+- **Primary & Applied:** Python, JavaScript, TypeScript, SQL, HTML5, CSS3, Rust.
 - **Additional / Mobile & Academic Languages:** C++, PHP, Java, Kotlin, Dart (with Flutter).
 
 ## AI Engineering, LLMs & RAG
@@ -62,6 +62,11 @@ Python-first and JavaScript backend services that connect interfaces to AI model
   - Node.js & Express.js (JavaScript backend runtime and REST API framework used in Resumind AI)
   - Next.js Route Handlers (server-side API routes for RAG and LLM integration)
 - **Also Explored:** File uploads, logging and configuration, background tasks.
+
+## Rust Programming & Blockchain (New Skill)
+- **Rust (Applied):** Muhammad Daniyal knows the Rust programming language and can build backend APIs with it, using Rust's ownership model, strong type system, memory safety and safe concurrency for fast, reliable services.
+- **Backend APIs in Rust:** Designing and building backend REST API services in Rust.
+- **Currently Exploring — Blockchain Development:** Actively exploring blockchain development with Rust, including smart contracts and decentralized systems. This is an exploration area, not claimed as production expertise.
 
 ## Frontend & Web Development
 Responsive, accessible, modern web interfaces for AI-powered products.

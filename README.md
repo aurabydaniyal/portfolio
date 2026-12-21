@@ -74,7 +74,7 @@ All portfolio facts used by the chatbot live in `public/knowledge/*.md` as the s
 | File | Description |
 | :--- | :--- |
 | `public/knowledge/profile.md` | Personal introduction, professional identity, summary, focus areas, and public contact links. |
-| `public/knowledge/skills.md` | Programming languages, AI/LLM/RAG stack, Computer Vision, Backend, Frontend, Databases/Vector DBs, Mobile, and theoretical ML/DL foundations. |
+| `public/knowledge/skills.md` | Programming languages, AI/LLM/RAG stack, Computer Vision, Backend, Frontend, Databases/Vector DBs, Mobile, tools, theoretical ML/DL foundations, Rust (backend APIs), and Blockchain development (exploring). |
 | `public/knowledge/projects.md` | Complete details, features, tech stacks, repositories, and honest status labels (`Built`, `Concept`) for all projects including **SightSpoke**, **DNOVA**, **Vision Lens** (`YOLOv26`, `PyTorch`, `LoRA`, `Email OTP`), and **Resumind AI**. |
 | `public/knowledge/education.md` | BS Computer Science at Superior University, Lahore (Expected 2028) and practical learning approach. |
 | `public/knowledge/experience.md` | AI Engineering Internship at XBOT Labs (Lahore) and hands-on engineering experience. |

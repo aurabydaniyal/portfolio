@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
-import { foundations, skillCategories } from "@/data/skills";
+import { foundations, rustSkill, skillCategories } from "@/data/skills";
+import { BrandGlyph } from "@/data/logos";
+import { siRust } from "simple-icons";
 
 function chunkItems<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
@@ -78,6 +80,33 @@ export default function SkillsSection() {
             </ScrollStackItem>
           ))}
         </ScrollStack>
+
+        <Reveal>
+          <article className="card skill-card rust-card" aria-label="Rust programming and blockchain exploration">
+            <div className="rust-card__glow" aria-hidden="true" />
+            <div className="rust-card__head">
+              <span className="rust-card__logo" aria-hidden="true">
+                <BrandGlyph icon={siRust} size={30} />
+              </span>
+              <div className="rust-card__titles">
+                <span className="rust-card__tag mono">{rustSkill.tagline}</span>
+                <h3>{rustSkill.title}</h3>
+              </div>
+            </div>
+            <p>{rustSkill.summary}</p>
+            <ul className="badges" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+              {rustSkill.items.map((s) => (
+                <li key={s.name} className={`badge ${s.tier}`} title={s.note}>{s.name}</li>
+              ))}
+            </ul>
+            <div className="rust-card__chain" title={rustSkill.exploring.note}>
+              <span className="rust-card__chain-dot" aria-hidden="true" />
+              <span className="rust-card__chain-label mono">Exploring</span>
+              <strong className="rust-card__chain-name">{rustSkill.exploring.label}</strong>
+            </div>
+            <p className="rust-card__chain-note">{rustSkill.exploring.note}</p>
+          </article>
+        </Reveal>
 
         <Reveal>
           <div className="card foundations">

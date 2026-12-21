@@ -124,3 +124,20 @@ export const foundations = [
   "Supervised & unsupervised learning",
   "Model evaluation concepts",
 ];
+
+export const rustSkill = {
+  title: "Rust — Systems & Backend Engineering",
+  tagline: "New skill",
+  summary:
+    "I know Rust and use it to build fast, memory-safe backend APIs — leaning on ownership, strong typing and fearless concurrency for reliable services.",
+  items: [
+    { name: "Rust", note: "Systems programming language", tier: "primary" },
+    { name: "Backend APIs", note: "Building backend REST APIs in Rust", tier: "primary" },
+    { name: "Ownership & memory safety", note: "Borrow checker, lifetimes, zero-cost abstractions", tier: "also" },
+    { name: "Concurrency & performance", note: "Safe, high-performance concurrent code", tier: "also" },
+  ] as const,
+  exploring: {
+    label: "Blockchain Development",
+    note: "Actively exploring Rust-based blockchain development, smart contracts and decentralized systems.",
+  },
+};

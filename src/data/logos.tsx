@@ -21,6 +21,7 @@ import {
   siPostman,
   siPython,
   siReact,
+  siRust,
   siTailwindcss,
   siTypescript,
 } from "simple-icons";
@@ -34,6 +35,7 @@ export interface SkillBrand {
 }
 
 export const SKILL_BRANDS: SkillBrand[] = [
+  { name: "Rust", category: "Systems · Backend", icon: siRust },
   { name: "React", category: "Frontend", icon: siReact },
   { name: "Next.js", category: "Full-Stack", icon: siNextdotjs },
   { name: "Node.js", category: "Backend", icon: siNodedotjs },

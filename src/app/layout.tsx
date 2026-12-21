@@ -125,6 +125,7 @@ const jsonLd = {
         "React.js",
         "Next.js",
         "TypeScript",
+        "Rust",
       ],
     },
     {
