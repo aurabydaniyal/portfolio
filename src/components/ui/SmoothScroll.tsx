@@ -13,6 +13,15 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function SmoothScroll() {
   useEffect(() => {
+    const hasHash = Boolean(window.location.hash);
+    if (!hasHash) {
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+    }
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches) return;
 
@@ -30,6 +39,10 @@ export default function SmoothScroll() {
             ),
         ),
     });
+
+    if (!hasHash) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
 
     // Keep Lenis paused while the fixed IntroGate scroller owns the viewport
     if (document.documentElement.dataset.intro === "active" || document.querySelector(".intro-gate")) {
@@ -88,7 +101,13 @@ export default function SmoothScroll() {
       } else {
         restoreRaf = window.requestAnimationFrame(() => {
           lenis.start();
-          lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+          if (!window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            document.documentElement.scrollTop = 0;
+            lenis.scrollTo(0, { immediate: true, force: true });
+          } else {
+            lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+          }
           refreshLayout();
         });
       }

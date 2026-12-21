@@ -106,6 +106,10 @@ export default function IntroGate() {
     try {
       if (sessionStorage.getItem("portfolio_launched") === "1") {
         if (rootRef.current) rootRef.current.style.display = "none";
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          document.documentElement.scrollTop = 0;
+        }
         setSiteLocked(false);
         const raf = window.requestAnimationFrame(() => setPhase("done"));
         return () => window.cancelAnimationFrame(raf);
@@ -129,8 +133,13 @@ export default function IntroGate() {
       } catch {
         // ignore storage errors
       }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
       setSiteLocked(false);
-      window.scrollTo(0, 0);
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+      });
 
       if (immediate) {
         setPhase("done");

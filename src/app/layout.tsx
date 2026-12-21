@@ -142,7 +142,7 @@ const jsonLd = {
  * Runs before first paint so the saved theme is applied with no flash. Dark is the default;
  * the animated theme toggler stores "light" | "dark" under the `theme` key.
  */
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=document.documentElement;if(t==="light"){d.classList.remove("dark")}else{d.classList.add("dark")}if(location.pathname==="/"&&sessionStorage.getItem("portfolio_launched")!=="1")d.dataset.intro="active"}catch(e){document.documentElement.classList.add("dark")}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=document.documentElement;if(t==="light"){d.classList.remove("dark")}else{d.classList.add("dark")}if(location.pathname==="/"&&!location.hash){if("scrollRestoration" in history)history.scrollRestoration="manual";window.scrollTo(0,0);d.scrollTop=0}if(location.pathname==="/"&&sessionStorage.getItem("portfolio_launched")!=="1")d.dataset.intro="active"}catch(e){document.documentElement.classList.add("dark")}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -196,6 +196,7 @@ export default function ProjectsSection() {
 
   const swipeStartRef = useRef<{ x: number; y: number; ignore: boolean } | null>(null);
   const activeTabRef = useRef<HTMLButtonElement | null>(null);
+  const didMountTabsRef = useRef(false);
 
   useEffect(() => {
     const update = () => setIsMobile(window.innerWidth <= 680);
@@ -204,13 +205,17 @@ export default function ProjectsSection() {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // Keep active project pill visible in the horizontal mobile selector bar
+  // Keep active project pill centered horizontally without ever scrolling the page vertically
   useEffect(() => {
-    activeTabRef.current?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    if (!didMountTabsRef.current) {
+      didMountTabsRef.current = true;
+      return;
+    }
+    const tab = activeTabRef.current;
+    const list = tab?.parentElement;
+    if (!tab || !list) return;
+    const targetLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
   }, [activeIndex]);
 
   const morphItems = useMemo<MorphSliderItem[]>(
