@@ -15,7 +15,13 @@ export type SiteConfig = {
 
 export type SkillTier = "primary" | "also" | "foundation";
 
-export type SkillItem = { name: string; note?: string; tier: SkillTier; level?: "Intermediate" };
+export type SkillItem = {
+  name: string;
+  note?: string;
+  tier: SkillTier;
+  level?: "Intermediate";
+  highlighted?: boolean;
+};
 
 export type SkillCategory = {
   id: string;

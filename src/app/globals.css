@@ -4662,22 +4662,26 @@ html:not(.dark) .mac-text-sub {
   }
 }
 
-/* ---------- Featured Rust skill card ---------- */
-.rust-card { position: relative; overflow: hidden; margin-top: 28px; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--border-2); background: radial-gradient(520px 240px at 100% 0%, var(--glow-md), transparent 70%), var(--card-bg); }
-.rust-card__glow { position: absolute; inset: -40% -20% auto auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, var(--glow-md), transparent 70%); filter: blur(30px); pointer-events: none; animation: rustGlow 6s ease-in-out infinite; }
-@keyframes rustGlow { 50% { transform: translate(-30px, 20px) scale(1.1); opacity: .7; } }
-.rust-card > * { position: relative; }
-.rust-card__head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.rust-card__logo { width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; border-radius: 16px; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px -12px var(--glow-lg), inset 0 1px 0 var(--hi); }
-.rust-card__titles { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.rust-card__titles h3 { margin: 0; }
-.rust-card__tag { align-self: flex-start; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border-2); color: var(--text); background: var(--fill-2); }
-.rust-card__chain { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--text); background: var(--fill-2); box-shadow: 0 0 0 4px var(--glow-sm), 0 0 28px -6px var(--glow-lg); overflow: hidden; }
-.rust-card__chain::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, var(--glow-md) 50%, transparent 70%); transform: translateX(-100%); animation: rustShine 3.2s ease-in-out infinite; pointer-events: none; }
-@keyframes rustShine { 60%, 100% { transform: translateX(100%); } }
-.rust-card__chain-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 10px var(--text); animation: pulse 1.8s ease-in-out infinite; }
-.rust-card__chain-label { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
-.rust-card__chain-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
-.rust-card__chain-note { margin: 10px 0 0 !important; font-size: 13.5px !important; }
-@media (max-width: 540px) { .rust-card__logo { width: 48px; height: 48px; border-radius: 14px; } .rust-card__chain { flex-wrap: wrap; border-radius: 16px; } }
-@media (prefers-reduced-motion: reduce) { .rust-card__glow, .rust-card__chain::after, .rust-card__chain-dot { animation: none; } }
+/* ---------- Highlighted skill badge (e.g., Blockchain Development inside Rust card) ---------- */
+.badge--highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-style: solid !important;
+  border-color: var(--text) !important;
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px var(--glow-sm), 0 8px 22px -10px var(--glow-lg);
+}
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge__dot { animation: none; }
+}

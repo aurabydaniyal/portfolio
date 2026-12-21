@@ -73,6 +73,25 @@ export const skillCategories: SkillCategory[] = [
     alsoExplored: ["GSAP", "shadcn/ui"],
   },
   {
+    id: "rust",
+    title: "Rust & Backend Systems",
+    summary:
+      "I know Rust and build fast, memory-safe backend APIs with strong typing and safe concurrency — while exploring Blockchain development.",
+    items: [
+      { name: "Rust", note: "Systems & backend programming language", tier: "primary" },
+      { name: "Rust Backend APIs", note: "Building reliable, high-performance REST APIs in Rust", tier: "primary" },
+      { name: "Ownership & Memory Safety", note: "Borrow checker, lifetimes, and zero-cost abstractions", tier: "also" },
+      { name: "Concurrency", note: "Safe concurrent backend workflows", tier: "also" },
+      {
+        name: "Blockchain Development",
+        note: "Actively exploring Rust-based blockchain development and decentralized systems",
+        tier: "foundation",
+        highlighted: true,
+      },
+    ],
+    alsoExplored: ["Smart contracts", "Decentralized systems"],
+  },
+  {
     id: "mobile",
     title: "Mobile Development",
     summary: "Cross-platform app development, at an intermediate level.",
@@ -124,20 +143,3 @@ export const foundations = [
   "Supervised & unsupervised learning",
   "Model evaluation concepts",
 ];
-
-export const rustSkill = {
-  title: "Rust — Systems & Backend Engineering",
-  tagline: "New skill",
-  summary:
-    "I know Rust and use it to build fast, memory-safe backend APIs — leaning on ownership, strong typing and fearless concurrency for reliable services.",
-  items: [
-    { name: "Rust", note: "Systems programming language", tier: "primary" },
-    { name: "Backend APIs", note: "Building backend REST APIs in Rust", tier: "primary" },
-    { name: "Ownership & memory safety", note: "Borrow checker, lifetimes, zero-cost abstractions", tier: "also" },
-    { name: "Concurrency & performance", note: "Safe, high-performance concurrent code", tier: "also" },
-  ] as const,
-  exploring: {
-    label: "Blockchain Development",
-    note: "Actively exploring Rust-based blockchain development, smart contracts and decentralized systems.",
-  },
-};
