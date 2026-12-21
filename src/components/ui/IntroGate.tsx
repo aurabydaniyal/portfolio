@@ -395,7 +395,7 @@ export default function IntroGate() {
 
               {/* Pure Typographic Central Identity (no card box) */}
               <div className="intro-gate__identity">
-                <h1 className="intro-gate__name">{siteConfig.name}</h1>
+                <p className="intro-gate__name">{siteConfig.name}</p>
                 <p className="intro-gate__role mono">
                   <EncryptedText
                     text={siteConfig.role}

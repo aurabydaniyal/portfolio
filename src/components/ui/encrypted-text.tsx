@@ -115,29 +115,27 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
   if (!text) return null;
 
   return (
-    <motion.span
-      ref={ref}
-      className={cn(className)}
-      aria-label={text}
-      role="text"
-    >
-      {text.split("").map((char, index) => {
-        const isRevealed = index < state.count;
-        const displayChar = isRevealed
-          ? char
-          : char === " "
-            ? " "
-            : (state.chars[index] ?? deterministicScrambleChar(text, index, charset));
+    <motion.span ref={ref} className={cn(className)}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split("").map((char, index) => {
+          const isRevealed = index < state.count;
+          const displayChar = isRevealed
+            ? char
+            : char === " "
+              ? " "
+              : (state.chars[index] ?? deterministicScrambleChar(text, index, charset));
 
-        return (
-          <span
-            key={index}
-            className={cn(isRevealed ? revealedClassName : encryptedClassName)}
-          >
-            {displayChar}
-          </span>
-        );
-      })}
+          return (
+            <span
+              key={index}
+              className={cn(isRevealed ? revealedClassName : encryptedClassName)}
+            >
+              {displayChar}
+            </span>
+          );
+        })}
+      </span>
     </motion.span>
   );
 };

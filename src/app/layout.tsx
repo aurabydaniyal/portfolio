@@ -6,19 +6,20 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aurabydaniyal.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://aurabydaniyal.vercel.app").replace(/\/+$/, "");
 
 const description =
-  "Muhammad Daniyal (aurabydaniyal) is an AI Engineer based in Lahore, Pakistan building practical AI applications with Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Computer Vision (YOLO, OpenCV, MediaPipe, OCR), Python, FastAPI, React, and Next.js.";
+  "Portfolio of Muhammad Daniyal (aurabydaniyal), AI Engineer in Lahore, Pakistan building LLM, RAG, Computer Vision (YOLOv26, PyTorch), Rust & Next.js products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Muhammad Daniyal | AI Engineer — Computer Vision, LLMs & RAG",
+    default: "Muhammad Daniyal | AI Engineer in Lahore, Pakistan — LLMs & CV",
     template: "%s | Muhammad Daniyal",
   },
   description,
   applicationName: "Muhammad Daniyal Portfolio",
+  category: "technology",
   authors: [
     { name: "Muhammad Daniyal", url: "https://github.com/aurabydaniyal" },
     { name: "Muhammad Daniyal", url: "https://www.linkedin.com/in/aurabydaniyal/" },
@@ -27,16 +28,24 @@ export const metadata: Metadata = {
   publisher: "Muhammad Daniyal",
   keywords: [
     "Muhammad Daniyal",
+    "Muhammad Daniyal AI Engineer",
+    "Muhammad Daniyal Portfolio",
+    "Muhammad Daniyal Lahore",
+    "Muhammad Daniyal Pakistan",
     "Daniyal AI Engineer",
     "aurabydaniyal",
-    "AI Engineer Pakistan",
+    "AI Engineer in Lahore",
     "AI Engineer Lahore",
-    "Computer Vision Engineer",
-    "LLM Engineer",
+    "AI Engineer Pakistan",
+    "Best AI Engineer Lahore",
+    "Computer Vision Engineer Pakistan",
+    "LLM Engineer Pakistan",
     "RAG Developer",
     "LangChain Developer",
     "Python FastAPI Developer",
-    "Next.js AI Portfolio",
+    "Rust Backend Developer Pakistan",
+    "SightSpoke",
+    "DNOVA Chat App",
     "Vision Lens",
     "Resumind AI",
     "Superior University Computer Science",
@@ -44,6 +53,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -61,26 +73,20 @@ export const metadata: Metadata = {
     apple: [{ url: "/agent-sphere-v4.png", type: "image/png" }],
   },
   openGraph: {
-    title: "Muhammad Daniyal | AI Engineer — Computer Vision, LLMs & RAG",
+    title: "Muhammad Daniyal | AI Engineer in Lahore, Pakistan — LLMs & CV",
     description,
     url: siteUrl,
     siteName: "Muhammad Daniyal — AI Engineer Portfolio",
     locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/agent-sphere-v4.png",
-        width: 512,
-        height: 512,
-        alt: "Muhammad Daniyal — AI Engineer Portfolio",
-      },
-    ],
+    type: "profile",
+    firstName: "Muhammad",
+    lastName: "Daniyal",
+    username: "aurabydaniyal",
   },
   twitter: {
-    card: "summary",
-    title: "Muhammad Daniyal | AI Engineer — Computer Vision, LLMs & RAG",
+    card: "summary_large_image",
+    title: "Muhammad Daniyal | AI Engineer in Lahore, Pakistan",
     description,
-    images: ["/agent-sphere-v4.png"],
   },
 };
 
@@ -90,42 +96,136 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profilepage`,
+      url: siteUrl,
+      name: "Muhammad Daniyal — AI Engineer Portfolio",
+      description,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
+    },
+    {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: "Muhammad Daniyal",
-      alternateName: "aurabydaniyal",
+      alternateName: ["aurabydaniyal", "Daniyal", "Muhammad Daniyal AI Engineer"],
       jobTitle: "AI Engineer | Computer Vision & AI Applications",
+      description,
       url: siteUrl,
+      image: `${siteUrl}/agent-sphere-v4.png`,
       email: "mailto:aurabydaniyal@gmail.com",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Lahore",
+        addressRegion: "Punjab",
         addressCountry: "PK",
+      },
+      homeLocation: {
+        "@type": "Place",
+        name: "Lahore, Punjab, Pakistan",
       },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Superior University",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Lahore",
+          addressCountry: "PK",
+        },
       },
       sameAs: [
         "https://github.com/aurabydaniyal",
         "https://www.linkedin.com/in/aurabydaniyal/",
+        "https://vision-lens-v1.vercel.app",
+      ],
+      hasCredential: [
+        { "@type": "EducationalOccupationalCredential", name: "Introduction to Generative AI", recognizedBy: { "@type": "Organization", name: "Google Cloud" } },
+        { "@type": "EducationalOccupationalCredential", name: "Claude 101", recognizedBy: { "@type": "Organization", name: "Anthropic" } },
+        { "@type": "EducationalOccupationalCredential", name: "Introduction to Agent Skills", recognizedBy: { "@type": "Organization", name: "Anthropic" } },
+        { "@type": "EducationalOccupationalCredential", name: "Introduction to Model Context Protocol", recognizedBy: { "@type": "Organization", name: "Anthropic" } },
+        { "@type": "EducationalOccupationalCredential", name: "AI Fluency: AI Capabilities & Limitations", recognizedBy: { "@type": "Organization", name: "Anthropic" } },
+        { "@type": "EducationalOccupationalCredential", name: "Introduction to SQL", recognizedBy: { "@type": "Organization", name: "Sololearn" } },
       ],
       knowsAbout: [
         "Artificial Intelligence",
         "Large Language Models (LLMs)",
         "Retrieval-Augmented Generation (RAG)",
+        "Model Context Protocol (MCP)",
         "Computer Vision",
         "YOLOv26",
+        "PyTorch",
+        "LoRA",
         "OpenCV",
         "MediaPipe",
         "OCR",
+        "Image Segmentation",
+        "Image Classification",
+        "CNN",
         "LangChain",
         "Python",
         "FastAPI",
+        "Rust",
+        "Rust Backend APIs",
+        "Blockchain Development",
         "React.js",
         "Next.js",
+        "Three.js",
         "TypeScript",
-        "Rust",
+        "PostgreSQL",
+        "Qdrant",
+        "Android Development",
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${siteUrl}/#projects`,
+      name: "Featured AI & Software Projects by Muhammad Daniyal",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "SightSpoke",
+            applicationCategory: "WebApplication",
+            url: "https://github.com/aurabydaniyal/sightspoke",
+            author: { "@id": `${siteUrl}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "DNOVA",
+            applicationCategory: "CommunicationApplication",
+            operatingSystem: "Android",
+            url: "https://github.com/aurabydaniyal?tab=repositories",
+            author: { "@id": `${siteUrl}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "Vision Lens",
+            applicationCategory: "UtilitiesApplication",
+            url: "https://vision-lens-v1.vercel.app",
+            author: { "@id": `${siteUrl}/#person` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "SoftwareApplication",
+            name: "Resumind AI",
+            applicationCategory: "BusinessApplication",
+            url: "https://github.com/aurabydaniyal?tab=repositories",
+            author: { "@id": `${siteUrl}/#person` },
+          },
+        },
       ],
     },
     {
@@ -134,6 +234,7 @@ const jsonLd = {
       url: siteUrl,
       name: "Muhammad Daniyal | AI Engineer Portfolio",
       description,
+      inLanguage: "en",
       publisher: { "@id": `${siteUrl}/#person` },
     },
   ],

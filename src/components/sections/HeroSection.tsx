@@ -21,6 +21,7 @@ export default function HeroSection() {
           </p>
           <p className="eyebrow hero-enter" style={{ ["--i" as string]: 1, marginTop: 18 }}>AI Engineering · Computer Vision · Full-Stack AI</p>
           <h1 className="hero-enter" style={{ ["--i" as string]: 2 }}>
+            <span className="sr-only">Muhammad Daniyal — AI Engineer in Lahore, Pakistan: </span>
             Building AI into <span className="grad">useful products.</span>
           </h1>
           <p className="lead hero-enter" style={{ ["--i" as string]: 3 }}>
