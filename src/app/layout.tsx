@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://aurabydaniyal.vercel.app").replace(/\/+$/, "");
+const siteUrl = getSiteUrl();
 
 const description =
   "Portfolio of Muhammad Daniyal (aurabydaniyal), AI Engineer in Lahore, Pakistan building LLM, RAG, Computer Vision (YOLOv26, PyTorch), Rust & Next.js products.";
