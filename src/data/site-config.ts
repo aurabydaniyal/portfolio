@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   location: "Lahore, Pakistan",
   email: "aurabydaniyal@gmail.com",
   githubUrl: "https://github.com/aurabydaniyal",
-  linkedinUrl: "https://www.linkedin.com/in/aurabydaniyal/",
+  linkedinUrl: "https://www.linkedin.com/in/muhammaddaniyal-ai-engineer/",
   // Served from /public (source copy lives in src/data/Daniyal-s-Resume.pdf).
   resumeUrl: "/Muhammad-Daniyal-Resume.pdf",
   // Not supplied yet — hidden in the UI while null.

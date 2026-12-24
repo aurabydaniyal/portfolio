@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   category: "technology",
   authors: [
     { name: "Muhammad Daniyal", url: "https://github.com/aurabydaniyal" },
-    { name: "Muhammad Daniyal", url: "https://www.linkedin.com/in/aurabydaniyal/" },
+    { name: "Muhammad Daniyal", url: "https://www.linkedin.com/in/muhammaddaniyal-ai-engineer/" },
   ],
   creator: "Muhammad Daniyal",
   publisher: "Muhammad Daniyal",
@@ -140,7 +140,7 @@ const jsonLd = {
       },
       sameAs: [
         "https://github.com/aurabydaniyal",
-        "https://www.linkedin.com/in/aurabydaniyal/",
+        "https://www.linkedin.com/in/muhammaddaniyal-ai-engineer/",
         "https://vision-lens-v1.vercel.app",
       ],
       hasCredential: [

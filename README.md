@@ -279,7 +279,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - **Role:** AI Engineer | Computer Vision & AI Applications
 - **Location:** Lahore, Pakistan
 - **GitHub:** [@aurabydaniyal](https://github.com/aurabydaniyal)
-- **LinkedIn:** [Muhammad Daniyal](https://www.linkedin.com/in/aurabydaniyal/)
+- **LinkedIn:** [Muhammad Daniyal](https://www.linkedin.com/in/muhammaddaniyal-ai-engineer/)
 - **Email:** [aurabydaniyal@gmail.com](mailto:aurabydaniyal@gmail.com)
 
 ---

@@ -28,7 +28,7 @@ He has hands-on project experience building AI applications, integrating pretrai
 ## Public Contact Information & Links
 - **Email:** aurabydaniyal@gmail.com
 - **GitHub:** https://github.com/aurabydaniyal
-- **LinkedIn:** https://www.linkedin.com/in/aurabydaniyal/
+- **LinkedIn:** https://www.linkedin.com/in/muhammaddaniyal-ai-engineer/
 - **Resume:** Available for download directly on the portfolio website at `/Muhammad-Daniyal-Resume.pdf`.
 - **Location:** Lahore, Pakistan
 
